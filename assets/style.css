@@ -825,3 +825,7 @@ html[lang=ja] .sec-head h2{letter-spacing:.01em}
   .lang{grid-column:3;grid-row:1}
   .gnav{grid-row:2}
 }
+
+/* contact buttons centered */
+#contact .actions{justify-content:center;padding-left:0}
+#contact .actions .btn{justify-content:center;text-align:center}
