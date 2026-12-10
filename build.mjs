@@ -156,7 +156,7 @@ function page(l) {
 <div class="next-body"><p class="eyebrow">${esc(u.next)}</p><p class="next-date"><time datetime="${next.date}">${esc(u.dateFmt(next.date) + u.dow(next))}</time></p><p class="count" data-date="${next.date}" data-today="${l === 'ja' ? '本日開催' : 'Today'}" data-one="${l === 'ja' ? 'あと{n}日' : '{n} day to go'}" data-many="${l === 'ja' ? 'あと{n}日' : '{n} days to go'}" hidden></p>
 <h2>${esc(pick(next.title, l))}</h2>
 <p class="next-meta">${esc(pick(next.time, l))}<br>${esc(pick(next.venue, l))}</p><p class="next-cast">${esc(pick(next.cast, l))}</p>
-<div class="actions"><button class="btn" type="button" data-open-card="concerts:${nextIdx}">${esc(u.details)}</button>${btn('mailto:' + SITE.mail, u.inquire, 'ghost')}${btn('tel:' + SITE.telHref, u.call + ' ' + SITE.tel, 'ghost')}</div></div></div></div>` : '';
+<div class="actions"><button class="btn" type="button" data-open-card="concerts:${nextIdx}">${esc(u.details)}</button>${btn('mailto:' + SITE.mail, u.inquire, 'ghost')}${btn('tel:' + SITE.telHref, u.call + ' ' + SITE.tel, 'ghost')}</div></div></div>` : '';
 
   const bioParas = BIO[l].map((p, i) => `<p${i === 0 ? ' class="lead"' : ''}>${esc(p)}</p>`).join('');
   const bio = `<div class="bio"><figure class="bio-fig reveal">${img(prefix + PORTRAIT, 'Tomoko Shibata', 214, 320)}<figcaption>${esc(u.bioLabel)}</figcaption></figure>

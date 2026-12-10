@@ -632,3 +632,13 @@ html[lang=en] .h1-main{font-size:clamp(40px,7.4vw,116px)}
 .next-body .count{align-self:flex-start}
 .next-body .actions{padding-left:0;animation:none}
 @media (max-width:640px){.next-body .count{align-self:stretch}}
+
+/* concert cards fill the same width as the next concert card: 4 across on desktop */
+@media (min-width:900px){
+  .g-concert{width:100%;max-width:none;gap:clamp(16px,2vw,28px)}
+  .g-concert>li{width:calc((100% - 3*clamp(16px,2vw,28px))/4)}
+}
+@media (min-width:641px) and (max-width:899px){
+  .g-concert{width:100%;max-width:none;gap:20px}
+  .g-concert>li{width:calc((100% - 20px)/2)}
+}
