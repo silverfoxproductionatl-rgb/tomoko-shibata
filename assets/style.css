@@ -889,3 +889,14 @@ main:not(.sub-main) #biography .sec-head{margin-bottom:18px}
   .bio.short .cols p{font-size:13.5px;line-height:1.7}
   .bio.short .bio-role{font-size:12.5px;margin-top:8px;padding-top:8px}
 }
+
+/* phone: the quote runs across the full width on one line, photo and text sit below it */
+@media (max-width:760px){
+  .bio.short .bio-text{display:contents}
+  .bio.short .pull{grid-column:1/-1;grid-row:1;margin-bottom:4px}
+  html[lang=ja] .bio.short .pull{font-size:4.2vw;white-space:nowrap;letter-spacing:.01em}
+  .bio.short .bio-fig{grid-row:2/span 3;grid-column:1}
+  .bio.short .cols{grid-column:2;grid-row:2}
+  .bio.short .bio-role{grid-column:2;grid-row:3}
+  .bio.short .bio-go{grid-column:2;grid-row:4}
+}
