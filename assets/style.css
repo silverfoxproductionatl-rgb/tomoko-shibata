@@ -778,3 +778,15 @@ html[lang=ja] .sec-head h2{letter-spacing:.01em}
 .sec-head{justify-items:center}.sec-head .eyebrow{justify-self:center;display:block}
 .card .v-img,.card .c-img,.card .a-img{border:0}
 .card-btn>.v-img{border-bottom:0}
+
+/* palette: deep wine accent instead of Apple blue; gold countdown; full color series banners */
+:root{--blue:#7b2038;--link:#7b2038}
+.gnav .cta a,.btn,.badge{background:#7b2038;border-color:#7b2038;color:#fff}
+.gnav .cta a:hover,.gnav .cta a.on,.btn:hover,.more-btn:hover,.btn.ghost:hover{background:#5e1729;border-color:#5e1729;color:#fff}
+.btn.ghost,.more-btn{background:transparent;color:#7b2038;border-color:#7b2038}
+.k-news .more,.k-news .more::after,.site-footer a{color:#7b2038}
+.next-body .eyebrow{color:#7b2038}
+.count{background:linear-gradient(135deg,#c9a76a,#9a7436);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25);animation:glowgold 3.2s ease-in-out infinite}
+@keyframes glowgold{0%,100%{opacity:.92;box-shadow:0 0 0 0 rgba(201,167,106,0)}50%{opacity:1;box-shadow:0 0 22px 4px rgba(201,167,106,.7)}}
+@media (prefers-reduced-motion:reduce){.count{animation:none}}
+.k-series img{filter:none;opacity:1}
