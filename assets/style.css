@@ -691,3 +691,20 @@ html[lang=ja] .sec-head h2{font-family:var(--body);font-weight:200;letter-spacin
 .nav a,.lang,.btn{font-weight:500}
 .brand .mark{font-family:var(--disp);font-weight:600}
 time,.c-sub{font-family:var(--disp);font-weight:400;letter-spacing:.06em}
+
+/* ===== Apple system type: San Francisco on iPhone, iPad and Mac, Hiragino Sans for Japanese ===== */
+:root{
+  --disp:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Segoe UI",Roboto,system-ui,sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Segoe UI",Roboto,system-ui,sans-serif;
+}
+body{font-weight:400;letter-spacing:.01em}
+.h1-main,html[lang=en] .h1-main,html[lang=ja] .h1-main{font-weight:200;letter-spacing:-.01em}
+html[lang=ja] .h1-main{letter-spacing:.04em}
+.sec-head h2,html[lang=en] .sec-head h2{font-weight:300;letter-spacing:-.015em}
+html[lang=ja] .sec-head h2{font-weight:300;letter-spacing:.04em}
+.next-date{font-weight:300;letter-spacing:-.01em}
+.eyebrow{letter-spacing:.22em;font-weight:600;font-size:12px}
+.h1-sub{letter-spacing:.2em;font-weight:400}
+.tagline{font-weight:300;letter-spacing:.08em}
+time,.c-sub{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.count{letter-spacing:.08em}
