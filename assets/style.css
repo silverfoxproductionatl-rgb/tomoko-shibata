@@ -666,3 +666,28 @@ html[lang=en] .h1-main{font-size:clamp(40px,7.4vw,116px)}
   .k-news .more{grid-column:2;grid-row:1;white-space:nowrap}
   .k-news strong{grid-column:1/-1;grid-row:2}
 }
+
+/* ===== modern type: clean sans, light weights, no italics ===== */
+:root{
+  --disp:"Manrope","Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --body:"Noto Sans JP","Hiragino Sans","Yu Gothic","Manrope",system-ui,sans-serif;
+}
+body{font-weight:350;line-height:1.8}
+.h1-main,html[lang=en] .h1-main{font-family:var(--disp);font-weight:200;letter-spacing:.02em}
+html[lang=ja] .h1-main{font-family:var(--body);font-weight:200;letter-spacing:.08em}
+.h1-sub,html[lang=en] .h1-sub,.f-thanks,html[lang=en] .pull,.pull{font-style:normal!important}
+.h1-sub{font-family:var(--disp);font-weight:300;letter-spacing:.28em;text-transform:uppercase;font-size:clamp(12px,1.4vw,18px)}
+html[lang=en] .h1-sub{letter-spacing:.3em}
+.tagline{font-weight:300;letter-spacing:.14em}
+.sec-head h2,html[lang=en] .sec-head h2{font-family:var(--disp);font-weight:200;letter-spacing:.04em}
+html[lang=ja] .sec-head h2{font-family:var(--body);font-weight:200;letter-spacing:.1em}
+.eyebrow{font-weight:500;letter-spacing:.34em}
+.next-date{font-family:var(--disp);font-weight:200;letter-spacing:.02em}
+.next-body h2{font-weight:400;letter-spacing:.04em}
+.pull,html[lang=en] .pull{font-weight:300;letter-spacing:.06em}
+.card strong,.k-news strong{font-weight:500}
+.count{font-family:var(--disp);font-weight:600;letter-spacing:.16em}
+.f-thanks,html[lang=ja] .f-thanks{font-family:var(--body);font-weight:200;letter-spacing:.2em}
+.nav a,.lang,.btn{font-weight:500}
+.brand .mark{font-family:var(--disp);font-weight:600}
+time,.c-sub{font-family:var(--disp);font-weight:400;letter-spacing:.06em}

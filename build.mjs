@@ -87,7 +87,7 @@ ${NOINDEX ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="ro
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#ffffff"/><text x="32" y="43" font-size="30" text-anchor="middle" fill="#c9a45e" font-family="Georgia,serif">TS</text></svg>')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Noto+Serif+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&family=Noto+Sans+JP:wght@200;300;400;500;700&display=swap">
 <link rel="preload" as="image" href="${prefix}${HERO[0].src}">
 <link rel="stylesheet" href="${prefix}assets/style.css?v=${ver('style.css')}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>`;
