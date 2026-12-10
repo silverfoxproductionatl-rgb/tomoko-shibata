@@ -900,3 +900,6 @@ main:not(.sub-main) #biography .sec-head{margin-bottom:18px}
   .bio.short .bio-role{grid-column:2;grid-row:3}
   .bio.short .bio-go{grid-column:2;grid-row:4}
 }
+
+/* section labels in the burgundy accent */
+.sec-head .eyebrow{color:#7b2038}
