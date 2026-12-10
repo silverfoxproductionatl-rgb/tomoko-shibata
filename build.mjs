@@ -23,7 +23,7 @@ const UI = {
     lang: 'ja', htmlLang: 'ja', brand: '柴田智子', brandSub: 'Tomoko Shibata',
     title: '柴田智子 | ソプラノ・ヴォーカル（デザイン提案サンプル）',
     desc: 'ソプラノ歌手・柴田智子のウェブサイト（デザイン提案サンプル）。公演情報、ニュース、プロフィール、ディスコグラフィー、映像、お問い合わせ。',
-    nav: [['concerts', '公演'], ['news', 'ニュース'], ['biography', 'プロフィール'], ['discography', 'ディスコグラフィー'], ['series', 'シリーズ'], ['videos', '映像']],
+    nav: [['concerts', '公演'], ['biography', 'プロフィール'], ['news', 'ニュース'], ['videos', '映像'], ['discography', 'ディスコグラフィー'], ['series', 'シリーズ']],
     contactNav: 'お問い合わせ', role: 'ソプラノ／ヴォーカル', tagline: '「今を生きる喜び」を、歌にのせて。',
     heroBtn1: '次回公演', heroBtn2: 'お問い合わせ', scroll: 'Scroll',
     next: '次回公演', details: '詳細を見る', inquire: 'メールで問い合わせ', call: '電話する', store: 'オンラインストア',
@@ -44,7 +44,7 @@ const UI = {
     lang: 'en', htmlLang: 'en', brand: 'Tomoko Shibata', brandSub: '柴田智子',
     title: 'Tomoko Shibata | Soprano and Vocalist (Design Sample)',
     desc: 'Website for soprano Tomoko Shibata (design proposal sample). Concerts, news, biography, discography, videos and contact.',
-    nav: [['concerts', 'Concerts'], ['news', 'News'], ['biography', 'Biography'], ['discography', 'Discography'], ['series', 'Series'], ['videos', 'Videos']],
+    nav: [['concerts', 'Concerts'], ['biography', 'Biography'], ['news', 'News'], ['videos', 'Videos'], ['discography', 'Discography'], ['series', 'Series']],
     contactNav: 'Contact', role: 'Soprano / Vocal', tagline: 'The joy of being alive at this moment, carried in song.',
     heroBtn1: 'Next concert', heroBtn2: 'Contact', scroll: 'Scroll',
     next: 'Next performance', details: 'View details', inquire: 'Email us', call: 'Call', store: 'Online store',
@@ -108,7 +108,7 @@ function concertCard(c, i, l, u, prefix) {
 <span class="c-txt"><time datetime="${c.date}">${esc(dateLine)}</time><strong>${esc(title)}</strong><span class="c-sub">${esc(pick(c.venue, l))}</span></span></button>`;
   const rows = [[u.time, pick(c.time, l)], [u.venue, pick(c.venue, l)], [u.cast, pick(c.cast, l)]].filter(r => r[1]).map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('');
   const body = `<p class="kicker"><time datetime="${c.date}">${esc(dateLine)}</time></p><h3>${esc(title)}</h3><dl class="facts">${rows}</dl>${P(c.extra[l])}<div class="actions">${btn('mailto:' + SITE.mail, u.inquire)}${btn('tel:' + SITE.telHref, u.call + ' ' + SITE.tel, 'ghost')}</div>`;
-  return `<li class="card k-concert${c.upcoming ? ' is-next' : ''}">${card}${detailWrap({ media: img(prefix + c.img, title, 656, 1000, ' data-lazy-src'), body, layout: 'split', label: title })}</li>`;
+  return `<li class="card${c.upcoming ? ' dup' : ''} k-concert${c.upcoming ? ' is-next' : ''}">${card}${detailWrap({ media: img(prefix + c.img, title, 656, 1000, ' data-lazy-src'), body, layout: 'split', label: title })}</li>`;
 }
 
 function newsCard(n, l, u) {
@@ -140,7 +140,7 @@ function videoCard(v, l, u, prefix) {
 
 function limited(listHtml, block, l) {
   let n = 0;
-  const html = listHtml.replace(/<li class="card/g, m => { const i = n++; return '<li class="card' + (i >= 2 ? ' x-m' : '') + (i >= 4 ? ' x-d' : ''); });
+  const html = listHtml.replace(/<li class="card( dup)?/g, (m, d) => { if (d) return m; const i = n++; return '<li class="card' + (i >= 2 ? ' x-m' : '') + (i >= 4 ? ' x-d' : ''); });
   const lab = { concerts: ['公演をもっと見る', 'See more concerts'], news: ['ニュースをもっと見る', 'See more news'], videos: ['映像をもっと見る', 'See more videos'] }[block][l === 'ja' ? 0 : 1];
   const less = l === 'ja' ? '閉じる' : 'Show fewer';
   return html + `<div class="more-wrap"><button type="button" class="more-btn" data-expand="${block}" data-more="${esc(lab)}" data-less="${less}" aria-expanded="false"><span class="ml">${esc(lab)}</span></button></div>`;
@@ -151,12 +151,12 @@ function page(l) {
   const nextIdx = CONCERTS.indexOf(next);
   const nav = u.nav.map(([id, t]) => `<li><a href="#${id}" data-nav="${id}">${esc(t)}</a></li>`).join('') + `<li class="cta"><a href="#contact" data-nav="contact">${esc(u.contactNav)}</a></li>`;
   const slides = HERO.map((h, i) => `<div class="slide${i === 0 ? ' on' : ''}" style="--pos:${h.pos}"><img src="${prefix}${h.src}" alt="" width="2560" height="500" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false"></div>`).join('');
-  const nextBlock = next ? `<section class="next" id="next" aria-label="${esc(u.next)}"><div class="wrap"><div class="next-card reveal">
+  const nextCard = next ? `<div class="next-card reveal" id="next" aria-label="${esc(u.next)}">
 <div class="next-img">${img(prefix + next.img, pick(next.title, l), 656, 1000)}</div>
 <div class="next-body"><p class="eyebrow">${esc(u.next)}</p><p class="next-date"><time datetime="${next.date}">${esc(u.dateFmt(next.date) + u.dow(next))}</time></p><p class="count" data-date="${next.date}" data-today="${l === 'ja' ? '本日開催' : 'Today'}" data-one="${l === 'ja' ? 'あと{n}日' : '{n} day to go'}" data-many="${l === 'ja' ? 'あと{n}日' : '{n} days to go'}" hidden></p>
 <h2>${esc(pick(next.title, l))}</h2>
 <p class="next-meta">${esc(pick(next.time, l))}<br>${esc(pick(next.venue, l))}</p><p class="next-cast">${esc(pick(next.cast, l))}</p>
-<div class="actions"><button class="btn" type="button" data-open-card="concerts:${nextIdx}">${esc(u.details)}</button>${btn('mailto:' + SITE.mail, u.inquire, 'ghost')}${btn('tel:' + SITE.telHref, u.call + ' ' + SITE.tel, 'ghost')}</div></div></div></div></section>` : '';
+<div class="actions"><button class="btn" type="button" data-open-card="concerts:${nextIdx}">${esc(u.details)}</button>${btn('mailto:' + SITE.mail, u.inquire, 'ghost')}${btn('tel:' + SITE.telHref, u.call + ' ' + SITE.tel, 'ghost')}</div></div></div></div>` : '';
 
   const bioParas = BIO[l].map((p, i) => `<p${i === 0 ? ' class="lead"' : ''}>${esc(p)}</p>`).join('');
   const bio = `<div class="bio"><figure class="bio-fig reveal">${img(prefix + PORTRAIT, 'Tomoko Shibata', 214, 320)}<figcaption>${esc(u.bioLabel)}</figcaption></figure>
@@ -183,15 +183,14 @@ ${head(l, u, prefix)}
 <div class="hero-inner"><p class="eyebrow">${esc(u.role)}</p><h1><span class="h1-main">${esc(l === 'ja' ? '柴田智子' : 'Tomoko Shibata')}</span><span class="h1-sub" lang="${l === 'ja' ? 'en' : 'ja'}">${esc(l === 'ja' ? 'Tomoko Shibata' : '柴田智子')}</span></h1>
 <p class="tagline">${esc(u.tagline)}</p></div>
 <div class="staff" aria-hidden="true"><svg class="wv" viewBox="0 0 1200 78" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"><path d="M0 8Q75 -4 150 8T300 8T450 8T600 8T750 8T900 8T1050 8T1200 8"/><path d="M0 22Q75 10 150 22T300 22T450 22T600 22T750 22T900 22T1050 22T1200 22"/><path d="M0 36Q75 24 150 36T300 36T450 36T600 36T750 36T900 36T1050 36T1200 36"/><path d="M0 50Q75 38 150 50T300 50T450 50T600 50T750 50T900 50T1050 50T1200 50"/><path d="M0 64Q75 52 150 64T300 64T450 64T600 64T750 64T900 64T1050 64T1200 64"/></svg><span class="n" style="--x:6%;--l:1;--d:0ms">♪</span><span class="n" style="--x:15%;--l:3;--d:160ms">♫</span><span class="n" style="--x:24%;--l:0;--d:320ms">♪</span><span class="n" style="--x:33%;--l:2;--d:480ms">♩</span><span class="n" style="--x:43%;--l:4;--d:640ms">♪</span><span class="n" style="--x:52%;--l:1;--d:800ms">♫</span><span class="n" style="--x:61%;--l:3;--d:960ms">♪</span><span class="n" style="--x:71%;--l:0;--d:1120ms">♩</span><span class="n" style="--x:80%;--l:2;--d:1280ms">♫</span><span class="n" style="--x:90%;--l:4;--d:1440ms">♪</span></div>
-<a class="scroll" href="#next" aria-label="${u.scroll}"><span></span></a>
+<a class="scroll" href="#concerts" aria-label="${u.scroll}"><span></span></a>
 </section>
-${nextBlock}
-${sec('concerts', u.secConcerts, l, `${limited(`<ul class="grid g-concert" data-block="concerts">${CONCERTS.map((c, i) => concertCard(c, i, l, u, prefix)).join('')}</ul>`, 'concerts', l)}`)}
-${sec('news', u.secNews, l, `${limited(`<ul class="grid g-news" data-block="news">${NEWS.map(n => newsCard(n, l, u)).join('')}</ul>`, 'news', l)}`, 'alt')}
-${sec('biography', u.secBio, l, bio)}
-${sec('discography', u.secDisco, l, `<ul class="grid g-album" data-block="albums">${ALBUMS.map(a => albumCard(a, l, u, prefix)).join('')}</ul>`, 'alt')}
-${sec('series', u.secSeries, l, `<ul class="grid g-series" data-block="series">${SERIES.map(s => seriesCard(s, l, u, prefix)).join('')}</ul>`)}
+${sec('concerts', u.secConcerts, l, `${nextCard}${limited(`<ul class="grid g-concert" data-block="concerts">${CONCERTS.map((c, i) => concertCard(c, i, l, u, prefix)).join('')}</ul>`, 'concerts', l)}`)}
+${sec('biography', u.secBio, l, bio, 'alt')}
+${sec('news', u.secNews, l, `${limited(`<ul class="grid g-news" data-block="news">${NEWS.map(n => newsCard(n, l, u)).join('')}</ul>`, 'news', l)}`)}
 ${sec('videos', u.secVideos, l, `${limited(`<ul class="grid g-video" data-block="videos">${VIDEOS.map(v => videoCard(v, l, u, prefix)).join('')}</ul>`, 'videos', l)}`, 'alt')}
+${sec('discography', u.secDisco, l, `<ul class="grid g-album" data-block="albums">${ALBUMS.map(a => albumCard(a, l, u, prefix)).join('')}</ul>`)}
+${sec('series', u.secSeries, l, `<ul class="grid g-series" data-block="series">${SERIES.map(s => seriesCard(s, l, u, prefix)).join('')}</ul>`, 'alt')}
 ${sec('contact', u.secContact, l, `<p class="lead-in reveal">${esc(u.contactLead)}</p><ul class="contacts">${contacts}</ul><div class="actions reveal">${btn('mailto:' + SITE.mail, u.inquire)}${btn('tel:' + SITE.telHref, u.call + ' ' + SITE.tel, 'ghost')}${btn(SITE.store, u.store, 'ghost', true)}</div>`)}
 </main>
 <footer class="site-footer"><div class="wrap">

@@ -624,3 +624,11 @@ html[lang=en] .h1-main{font-size:clamp(40px,7.4vw,116px)}
 }
 @media (max-width:640px){.sec{padding:40px 0}.sec-head{margin-bottom:20px}.next{padding:28px 0}}
 @media (prefers-reduced-motion:reduce){.staff .wv{animation:none}.staff .n{animation:none;left:var(--x)}}
+
+/* next concert now lives at the top of the concerts section; its list twin is hidden */
+.card.dup{display:none!important}
+.sec>.wrap>.next-card,.next-card{margin-bottom:clamp(22px,3vw,36px)}
+.next-card{scroll-margin-top:calc(var(--hh) + 12px)}
+.next-body .count{align-self:flex-start}
+.next-body .actions{padding-left:0;animation:none}
+@media (max-width:640px){.next-body .count{align-self:stretch}}
