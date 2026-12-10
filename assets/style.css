@@ -361,3 +361,37 @@ html[lang=en] .pull{font-weight:400}
 .v-nav{border:0;box-shadow:var(--raise)}
 .v-nav:hover{transform:none}
 @media (max-width:640px){.card{box-shadow:var(--raise)}.card:hover{box-shadow:var(--raise)}.vcard{box-shadow:0 20px 60px -15px rgba(10,10,10,.45)}.hero-inner{padding-top:calc(var(--hh) + 36px)}}
+
+/* ===== top page: three per block, rest behind a button ===== */
+.grid:not(.expanded)>.is-extra{display:none}
+.more-wrap{display:flex;justify-content:center;margin-top:clamp(32px,4vw,56px)}
+.more-btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 32px;background:#fff;color:var(--ink);border:1px solid var(--ink);font:500 14px/1 var(--body);letter-spacing:.14em;cursor:pointer;transition:background .3s,color .3s}
+.more-btn:hover{background:var(--ink);color:#fff}
+.more-btn .mc{font-family:var(--disp);font-size:13px;opacity:.7}
+.more-btn .mc[hidden]{display:none}
+
+/* ===== viewer fixes: photo always fully visible, no cropping ===== */
+.detail[data-layout=split] .d-media,.detail[data-layout=split-sq] .d-media{position:relative}
+.detail[data-layout=split] .d-media>img{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px);object-fit:contain}
+.detail[data-layout=split-sq] .d-media>img{position:absolute;left:50%;top:50%;width:min(calc(100% - 44px),300px);height:auto;aspect-ratio:1;transform:translate(-50%,-50%)}
+
+@media (max-width:720px){
+  /* no arrow buttons on phones: swipe left/right instead */
+  .viewer.multi .v-nav{display:none}
+  /* the whole card scrolls: photo on top (smaller, fully visible), text below */
+  .v-slot>.detail{display:block;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .d-media{display:block;position:relative;width:100%;border:0;border-bottom:1px solid var(--hair)}
+  .v-slot .detail[data-layout=split] .d-media{height:min(34svh,300px);padding:0}
+  .v-slot .detail[data-layout=split-sq] .d-media{height:min(26svh,220px);padding:0}
+  .v-slot .detail[data-layout=stack] .d-media{height:auto;aspect-ratio:var(--ar,16/9)}
+  .detail[data-layout=split] .d-media>img{inset:12px;width:calc(100% - 24px);height:calc(100% - 24px)}
+  .detail[data-layout=split-sq] .d-media>img{width:auto;height:calc(100% - 28px);max-width:calc(100% - 28px)}
+  .d-body{overflow:visible;padding:22px 22px 36px}
+  .vcard{--vh:min(86svh,760px)}
+  .vcard[data-layout=text]{--vh:min(80svh,640px)}
+}
+@media (max-width:640px){
+  .g-concert,.g-album,.g-video{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g-news,.g-series{grid-template-columns:minmax(0,1fr)}
+}
+.grid>.card{min-width:0}

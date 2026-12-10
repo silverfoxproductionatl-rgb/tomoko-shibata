@@ -138,6 +138,15 @@ function videoCard(v, l, u, prefix) {
   return `<li class="card k-video"><button class="card-btn" type="button" data-open aria-haspopup="dialog"><span class="v-img">${img(thumb, '', 480, 360)}<span class="play-icon" aria-hidden="true"></span></span><span class="v-txt"><time>${esc(v.date)}</time><strong>${esc(title)}</strong></span></button>${detailWrap({ media, ar: '16 / 9', body, layout: 'stack', label: title })}</li>`;
 }
 
+const LIMIT = 3;
+function limited(listHtml, block, l) {
+  let n = 0;
+  const html = listHtml.replace(/<li class="card/g, m => (n++ >= LIMIT ? '<li class="card is-extra' : m));
+  if (n <= LIMIT) return html;
+  const lab = { concerts: ['公演をもっと見る', 'See more concerts'], news: ['ニュースをもっと見る', 'See more news'], videos: ['映像をもっと見る', 'See more videos'] }[block][l === 'ja' ? 0 : 1];
+  const less = l === 'ja' ? '閉じる' : 'Show fewer';
+  return html + `<div class="more-wrap"><button type="button" class="more-btn" data-expand="${block}" data-more="${esc(lab)}" data-less="${less}" aria-expanded="false"><span class="ml">${esc(lab)}</span><span class="mc" aria-hidden="true">+${n - LIMIT}</span></button></div>`;
+}
 function page(l) {
   const u = UI[l], prefix = l === 'en' ? '../' : '';
   const next = CONCERTS.find(c => c.upcoming);
@@ -177,12 +186,12 @@ ${head(l, u, prefix)}
 <a class="scroll" href="#next" aria-label="${u.scroll}"><span></span></a>
 </section>
 ${nextBlock}
-${sec('concerts', u.secConcerts, l, `<ul class="grid g-concert" data-block="concerts">${CONCERTS.map((c, i) => concertCard(c, i, l, u, prefix)).join('')}</ul>`)}
-${sec('news', u.secNews, l, `<ul class="grid g-news" data-block="news">${NEWS.map(n => newsCard(n, l, u)).join('')}</ul>`, 'alt')}
+${sec('concerts', u.secConcerts, l, `${limited(`<ul class="grid g-concert" data-block="concerts">${CONCERTS.map((c, i) => concertCard(c, i, l, u, prefix)).join('')}</ul>`, 'concerts', l)}`)}
+${sec('news', u.secNews, l, `${limited(`<ul class="grid g-news" data-block="news">${NEWS.map(n => newsCard(n, l, u)).join('')}</ul>`, 'news', l)}`, 'alt')}
 ${sec('biography', u.secBio, l, bio)}
 ${sec('discography', u.secDisco, l, `<ul class="grid g-album" data-block="albums">${ALBUMS.map(a => albumCard(a, l, u, prefix)).join('')}</ul>`, 'alt')}
 ${sec('series', u.secSeries, l, `<ul class="grid g-series" data-block="series">${SERIES.map(s => seriesCard(s, l, u, prefix)).join('')}</ul>`)}
-${sec('videos', u.secVideos, l, `<ul class="grid g-video" data-block="videos">${VIDEOS.map(v => videoCard(v, l, u, prefix)).join('')}</ul>`, 'alt')}
+${sec('videos', u.secVideos, l, `${limited(`<ul class="grid g-video" data-block="videos">${VIDEOS.map(v => videoCard(v, l, u, prefix)).join('')}</ul>`, 'videos', l)}`, 'alt')}
 ${sec('contact', u.secContact, l, `<p class="lead-in reveal">${esc(u.contactLead)}</p><ul class="contacts">${contacts}</ul><div class="actions reveal">${btn('mailto:' + SITE.mail, u.inquire)}${btn('tel:' + SITE.telHref, u.call + ' ' + SITE.tel, 'ghost')}${btn(SITE.store, u.store, 'ghost', true)}</div>`)}
 </main>
 <footer class="site-footer"><div class="wrap">

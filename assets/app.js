@@ -99,6 +99,13 @@
     if (ul) open($$(':scope > li', ul), +idx, b);
   }));
 
+  /* see more / show fewer */
+  $$('.more-btn').forEach(b => b.addEventListener('click', () => {
+    const ul = $(`ul[data-block="${b.dataset.expand}"]`); const on = ul.classList.toggle('expanded');
+    b.setAttribute('aria-expanded', on); $('.ml', b).textContent = on ? b.dataset.less : b.dataset.more; $('.mc', b).hidden = on;
+    if (!on) ul.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+  }));
+
   /* keyboard */
   doc.addEventListener('keydown', e => {
     if (!st) return;
@@ -122,7 +129,8 @@
     if (!isTouch) { if (e.button !== 0 || !t.closest('.d-media') || t.closest('iframe,.v-close')) return; }
     else if (t.closest('iframe')) return;
     const p = point(e), body = t.closest('.d-body');
-    g = { x: p.x ?? p.clientX, y: p.y ?? p.clientY, mode: null, atTop: !body || body.scrollTop <= 0, touch: isTouch };
+    const det = t.closest('.detail');
+    g = { x: p.x ?? p.clientX, y: p.y ?? p.clientY, mode: null, atTop: (!body || body.scrollTop <= 0) && (!det || det.scrollTop <= 0), touch: isTouch };
     moved = false;
   }
   function move(e) {
