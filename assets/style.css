@@ -829,3 +829,6 @@ html[lang=ja] .sec-head h2{letter-spacing:.01em}
 /* contact buttons centered */
 #contact .actions{justify-content:center;padding-left:0}
 #contact .actions .btn{justify-content:center;text-align:center}
+
+/* phone: footer thank-you stays on one line */
+@media (max-width:640px){html[lang=ja] .f-thanks{font-size:4vw;letter-spacing:.06em;white-space:nowrap}}
