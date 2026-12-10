@@ -102,9 +102,12 @@
   /* see more / show fewer */
   $$('.more-btn').forEach(b => b.addEventListener('click', () => {
     const ul = $(`ul[data-block="${b.dataset.expand}"]`); const on = ul.classList.toggle('expanded');
-    b.setAttribute('aria-expanded', on); $('.ml', b).textContent = on ? b.dataset.less : b.dataset.more; $('.mc', b).hidden = on;
+    b.setAttribute('aria-expanded', on); $('.ml', b).textContent = on ? b.dataset.less : b.dataset.more;
     if (!on) ul.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
   }));
+
+  const bm = $('.bio-more');
+  if (bm) bm.addEventListener('click', () => { const t = bm.closest('.bio-text'); const on = t.classList.toggle('open'); bm.setAttribute('aria-expanded', on); bm.textContent = on ? bm.dataset.less : bm.dataset.more; if (!on) $('#biography').scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); });
 
   /* keyboard */
   doc.addEventListener('keydown', e => {

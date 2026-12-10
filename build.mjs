@@ -138,14 +138,12 @@ function videoCard(v, l, u, prefix) {
   return `<li class="card k-video"><button class="card-btn" type="button" data-open aria-haspopup="dialog"><span class="v-img">${img(thumb, '', 480, 360)}<span class="play-icon" aria-hidden="true"></span></span><span class="v-txt"><time>${esc(v.date)}</time><strong>${esc(title)}</strong></span></button>${detailWrap({ media, ar: '16 / 9', body, layout: 'stack', label: title })}</li>`;
 }
 
-const LIMIT = 3;
 function limited(listHtml, block, l) {
   let n = 0;
-  const html = listHtml.replace(/<li class="card/g, m => (n++ >= LIMIT ? '<li class="card is-extra' : m));
-  if (n <= LIMIT) return html;
+  const html = listHtml.replace(/<li class="card/g, m => { const i = n++; return '<li class="card' + (i >= 2 ? ' x-m' : '') + (i >= 4 ? ' x-d' : ''); });
   const lab = { concerts: ['公演をもっと見る', 'See more concerts'], news: ['ニュースをもっと見る', 'See more news'], videos: ['映像をもっと見る', 'See more videos'] }[block][l === 'ja' ? 0 : 1];
   const less = l === 'ja' ? '閉じる' : 'Show fewer';
-  return html + `<div class="more-wrap"><button type="button" class="more-btn" data-expand="${block}" data-more="${esc(lab)}" data-less="${less}" aria-expanded="false"><span class="ml">${esc(lab)}</span><span class="mc" aria-hidden="true">+${n - LIMIT}</span></button></div>`;
+  return html + `<div class="more-wrap"><button type="button" class="more-btn" data-expand="${block}" data-more="${esc(lab)}" data-less="${less}" aria-expanded="false"><span class="ml">${esc(lab)}</span></button></div>`;
 }
 function page(l) {
   const u = UI[l], prefix = l === 'en' ? '../' : '';
@@ -162,7 +160,7 @@ function page(l) {
 
   const bioParas = BIO[l].map((p, i) => `<p${i === 0 ? ' class="lead"' : ''}>${esc(p)}</p>`).join('');
   const bio = `<div class="bio"><figure class="bio-fig reveal">${img(prefix + PORTRAIT, 'Tomoko Shibata', 214, 320)}<figcaption>${esc(u.bioLabel)}</figcaption></figure>
-<div class="bio-text reveal"><blockquote class="pull">${esc(BIO.quote[l])}</blockquote><div class="cols">${bioParas}</div><p class="bio-role">${esc(BIO.roles[l])}</p></div></div>`;
+<div class="bio-text reveal"><blockquote class="pull">${esc(BIO.quote[l])}</blockquote><div class="cols">${bioParas}</div><p class="bio-role">${esc(BIO.roles[l])}</p><button type="button" class="bio-more" aria-expanded="false" data-more="${l === 'ja' ? '続きを読む' : 'Read more'}" data-less="${l === 'ja' ? '閉じる' : 'Show less'}">${l === 'ja' ? '続きを読む' : 'Read more'}</button></div></div>`;
 
   const contacts = CONTACTS.map(c => `<li class="panel reveal"><h3>${esc(pick(c.name, l))}</h3>${c.lines[l].map(t => `<p>${esc(t)}</p>`).join('')}<p><span class="lbl">${u.tel}</span> <a href="tel:${c.telHref}">${esc(c.tel)}</a></p><p><span class="lbl">${u.mail}</span> <a href="mailto:${c.mail}">${esc(c.mail)}</a></p>${c.url ? `<p><a href="${c.url}" target="_blank" rel="noopener">${esc(c.url.replace(/^https?:\/\//, ''))}</a></p>` : ''}</li>`).join('');
 

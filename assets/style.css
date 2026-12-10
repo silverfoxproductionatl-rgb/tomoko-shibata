@@ -363,7 +363,7 @@ html[lang=en] .pull{font-weight:400}
 @media (max-width:640px){.card{box-shadow:var(--raise)}.card:hover{box-shadow:var(--raise)}.vcard{box-shadow:0 20px 60px -15px rgba(10,10,10,.45)}.hero-inner{padding-top:calc(var(--hh) + 36px)}}
 
 /* ===== top page: three per block, rest behind a button ===== */
-.grid:not(.expanded)>.is-extra{display:none}
+
 .more-wrap{display:flex;justify-content:center;margin-top:clamp(32px,4vw,56px)}
 .more-btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 32px;background:#fff;color:var(--ink);border:1px solid var(--ink);font:500 14px/1 var(--body);letter-spacing:.14em;cursor:pointer;transition:background .3s,color .3s}
 .more-btn:hover{background:var(--ink);color:#fff}
@@ -434,3 +434,42 @@ html[lang=en] .pull{font-weight:400}
 .k-series:hover img{filter:none;opacity:1}
 .k-series strong{font-size:14px;left:14px;right:14px;bottom:10px}
 @media (max-width:640px){.g-series>li{width:min(100%,300px)}}
+
+
+/* ===== top page counts: desktop 4 in one row, phone 2; the rest behind a button ===== */
+@media (min-width:641px){.grid:not(.expanded)>.x-d{display:none}}
+@media (max-width:640px){.grid:not(.expanded)>.x-m{display:none}}
+@media (min-width:900px){
+  .g-concert,.g-news,.g-video{--g:clamp(20px,2.4vw,36px);gap:var(--g)}
+  .g-concert>li,.g-news>li,.g-video>li{width:calc((100% - 3*var(--g))/4)}
+}
+@media (min-width:641px) and (max-width:899px){
+  .g-concert>li,.g-news>li,.g-video>li{width:calc((100% - 24px)/2)}
+}
+.bio-more{display:none}
+
+/* ===== phone: shorter profile, compact contact and footer ===== */
+@media (max-width:640px){
+  .sec{padding:64px 0}
+  .sec-head{margin-bottom:28px}
+  .bio-text:not(.open) .cols p:nth-child(n+2),.bio-text:not(.open) .bio-role{display:none}
+  .bio-text .pull{font-size:20px;margin-bottom:20px;border-left-width:3px}
+  .bio-more{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 26px;margin-top:8px;background:#fff;color:var(--ink);border:1px solid var(--ink);font:500 14px/1 var(--body);letter-spacing:.14em;cursor:pointer}
+  #contact{padding-bottom:44px}
+  #contact .lead-in{font-size:14px;margin-bottom:18px;line-height:1.7}
+  .contacts{gap:14px}
+  .panel{padding:16px 18px}
+  .panel h3{font-size:15px;margin-bottom:6px;line-height:1.5}
+  .panel p{font-size:13.5px;line-height:1.7}
+  #contact .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;padding-left:0}
+  #contact .actions .btn{min-height:44px;padding:0 10px;font-size:13px;letter-spacing:.08em;text-align:center}
+  #contact .actions .btn:nth-child(2){grid-column:1/-1;order:-1;white-space:nowrap}
+  .site-footer{padding:28px 0 calc(20px + env(safe-area-inset-bottom))}
+  .f-top{gap:12px}
+  .site-footer .brand .mark{width:30px;height:30px;font-size:12px}
+  .f-links{gap:6px 18px}
+  .f-links a{font-size:12.5px}
+  .f-note{margin-top:14px;font-size:11.5px;line-height:1.6}
+  .f-bottom{margin-top:14px;padding-top:12px;gap:6px;font-size:11.5px}
+  .credit{font-size:12.5px}
+}
