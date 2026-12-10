@@ -395,3 +395,17 @@ html[lang=en] .pull{font-weight:400}
   .g-news,.g-series{grid-template-columns:minmax(0,1fr)}
 }
 .grid>.card{min-width:0}
+
+/* ===== cards: even, centered rows (no stagger) ===== */
+.grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:clamp(24px,3vw,44px)}
+.grid>li{margin-top:0!important}
+.g-concert>li{width:min(100%,250px)}
+.g-album>li{width:min(100%,210px)}
+.g-video>li{width:min(100%,290px)}
+.g-news>li{width:min(100%,360px)}
+.g-series>li{width:min(100%,540px)}
+@media (max-width:640px){
+  .grid{gap:20px 16px}
+  .g-concert>li,.g-album>li,.g-video>li{width:calc((100% - 16px)/2)}
+  .g-news>li,.g-series>li{width:100%}
+}
