@@ -659,3 +659,10 @@ html[lang=en] .h1-main{font-size:clamp(40px,7.4vw,116px)}
 .count{animation:glow 3.2s ease-in-out infinite}
 @keyframes glow{0%,100%{opacity:.9;box-shadow:0 0 0 0 rgba(140,140,140,0)}50%{opacity:1;box-shadow:0 0 22px 4px rgba(140,140,140,.75)}}
 @media (prefers-reduced-motion:reduce){.count{animation:none}}
+/* phone news cards: date and "see details" share the first row, title below */
+@media (max-width:640px){
+  .k-news .card-btn{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding:12px 16px}
+  .k-news time{grid-column:1;grid-row:1}
+  .k-news .more{grid-column:2;grid-row:1;white-space:nowrap}
+  .k-news strong{grid-column:1/-1;grid-row:2}
+}
