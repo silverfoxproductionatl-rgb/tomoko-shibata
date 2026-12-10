@@ -536,3 +536,33 @@ html[lang=ja] .f-thanks{font-style:normal;font-family:var(--body);font-size:clam
   .staff i{transform:none}.staff .n{opacity:1;transform:none;animation:none}
   .note-fx{display:none}
 }
+
+/* phone: smaller name, shorter hero photo, compact next-concert and news cards */
+@media (max-width:640px){
+  .hero-inner{padding-top:calc(var(--hh) + 22px);padding-bottom:20px}
+  .hero h1{margin-top:10px}
+  .h1-main{font-size:clamp(44px,13.5vw,60px)}
+  html[lang=en] .h1-main{font-size:clamp(38px,11.5vw,52px)}
+  .hero-sub{font-size:15px}
+  .slides{height:clamp(150px,26vh,210px)}
+  .staff{height:48px;margin-bottom:10px}.staff .n{font-size:20px}
+  .next{padding:36px 0}
+  .next-card{padding:16px;gap:14px;grid-template-columns:96px 1fr;align-items:start}
+  .next-img{max-width:none;margin:0}
+  .next-date{font-size:22px;margin-top:4px}
+  .next-body h2{font-size:15px;margin:6px 0 8px;line-height:1.4}
+  .next-meta{font-size:13px;line-height:1.6}
+  .next-cast{display:none}
+  .count{font-size:12px;padding:2px 8px}
+  .k-news .card-btn{padding:14px 16px;min-height:0;gap:6px}
+  .k-news strong{font-size:14px;-webkit-line-clamp:2}
+  .k-news .more{font-size:12px}
+  .k-news time{font-size:12px}
+}
+.k-news .more::after{content:none}
+@media (max-width:640px){
+  .staff{height:74px;margin-bottom:8px}.staff .n{font-size:20px}
+  .next-body .btn,.next-body .actions a{padding:11px 14px;font-size:14px;white-space:nowrap;min-height:0}
+  .next-body .actions{gap:8px}
+}
+@media (max-width:640px){.next-body .actions a{display:none}.next-body .actions{margin-top:10px}}
