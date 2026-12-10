@@ -655,3 +655,7 @@ html[lang=en] .h1-main{font-size:clamp(40px,7.4vw,116px)}
 .count{background:#8c8c8c;color:#fff;animation:blink 2.8s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.count{animation:none}}
+/* countdown: gray, softly glowing instead of blinking */
+.count{animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.9;box-shadow:0 0 0 0 rgba(140,140,140,0)}50%{opacity:1;box-shadow:0 0 22px 4px rgba(140,140,140,.75)}}
+@media (prefers-reduced-motion:reduce){.count{animation:none}}
