@@ -708,3 +708,73 @@ html[lang=ja] .sec-head h2{font-weight:300;letter-spacing:.04em}
 .tagline{font-weight:300;letter-spacing:.08em}
 time,.c-sub{font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .count{letter-spacing:.08em}
+
+/* ===== APPLE STYLE (backup of the previous look: git branch backup-before-apple-style) ===== */
+:root{--ink:#1d1d1f;--mute:#6e6e73;--soft:#f5f5f7;--hair:rgba(0,0,0,.1);--line:#d2d2d7;--blue:#0071e3;--link:#0066cc;--r:22px;--raise:none}
+body{background:#fff;color:var(--ink);font-weight:400;letter-spacing:-.003em}
+/* nav: thin translucent bar */
+.site-header{background:rgba(251,251,253,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.1)}
+.brand .mark{border:0;background:var(--ink);color:#fff;border-radius:9px;font-weight:600}
+.bn b{font-weight:600;letter-spacing:.02em;font-size:15px}
+.bn i{letter-spacing:.14em;font-size:10px}
+.gnav a{font-size:12px;letter-spacing:.01em;font-weight:400;color:#1d1d1fcc}
+.gnav a::after{display:none}
+.gnav a:hover,.gnav a.on{color:#000}
+.gnav .cta a{background:var(--blue);color:#fff;border-radius:980px;padding:6px 14px;box-shadow:none;font-weight:500}
+.gnav .cta a:hover,.gnav .cta a.on{background:#0077ed;color:#fff}
+.lang{font-size:12px;letter-spacing:.04em}
+.lang .cur{border-bottom:0;font-weight:600}
+/* hero: centered, big semibold headline over the photo */
+.hero{background:#000}
+.hero-inner{text-align:center;display:flex;flex-direction:column;align-items:center;padding-top:calc(var(--hh) + clamp(28px,6vh,64px))}
+.hero .eyebrow{justify-content:center;font-size:clamp(14px,1.5vw,19px);letter-spacing:.02em;font-weight:600;text-transform:none}
+.hero .eyebrow::before{display:none}
+.hero h1{align-items:center;margin-top:8px}
+.h1-main,html[lang=ja] .h1-main,html[lang=en] .h1-main{font-weight:600;letter-spacing:-.025em;font-size:clamp(48px,8.4vw,112px);margin-left:0;line-height:1.05}
+html[lang=ja] .h1-main{letter-spacing:.02em}
+.h1-sub{align-self:center;padding:0;font-weight:500;letter-spacing:.12em;margin-top:6px}
+.tagline{padding-left:0;text-align:center;font-size:clamp(17px,2vw,26px);font-weight:400;letter-spacing:.01em;margin-top:14px;max-width:30em}
+.staff{opacity:.8}
+/* sections: Apple tiles, centered headlines, no rules */
+.sec{background:#fff;border:0}
+.sec.alt{background:var(--soft)}
+.sec-head{text-align:center;margin-bottom:clamp(22px,3vw,40px)}
+.sec:nth-of-type(n) .sec-head,.sec .sec-head{text-align:center}
+.sec-head .eyebrow{justify-content:center;font-size:clamp(14px,1.4vw,17px);letter-spacing:0;text-transform:none;font-weight:600;color:var(--mute)}
+.sec-head .eyebrow::before{display:none}
+.sec-head h2,html[lang=en] .sec-head h2,html[lang=ja] .sec-head h2{font-weight:600;letter-spacing:-.02em;font-size:clamp(34px,5.4vw,64px);line-height:1.08}
+html[lang=ja] .sec-head h2{letter-spacing:.01em}
+.rule{display:none}
+/* cards: soft rounded tiles, no borders or shadows */
+.card{border:0;border-radius:var(--r);background:var(--soft);box-shadow:none;overflow:hidden;transition:transform .5s var(--ease)}
+.sec.alt .card{background:#fff}
+.card:hover{transform:scale(1.015);box-shadow:none}
+.card-btn{border-radius:var(--r)}
+.c-img,.a-img,.v-img{border-radius:0}
+.k-news:hover .card-btn,.k-news .card-btn{background:transparent;color:var(--ink)}
+.k-news:hover .card-btn{background:transparent;color:var(--ink)}
+.k-concert.is-next{outline:0}
+.badge{background:var(--blue);color:#fff;border-radius:980px;left:10px;top:10px;padding:3px 10px;font-weight:500;letter-spacing:.02em}
+.next-card{background:var(--soft);border:0;border-radius:28px;box-shadow:none}
+.next-img{border-radius:14px;overflow:hidden}
+.next-body .eyebrow{font-size:14px;letter-spacing:0;text-transform:none;color:#bf4800;font-weight:600}
+.next-date{font-weight:600;letter-spacing:-.02em}
+.count{background:#6e6e73;color:#fff;border-radius:980px;padding:6px 18px;letter-spacing:.02em;font-weight:600}
+/* buttons: blue pills and text links */
+.btn,.btn.ghost{border-radius:980px;border:1px solid var(--blue);background:var(--blue);color:#fff;min-height:44px;padding:0 22px;letter-spacing:0;font-weight:500;font-size:15px;box-shadow:none;transform:none}
+.btn:hover{background:#0077ed;color:#fff;box-shadow:none;transform:none}
+.btn.ghost{background:transparent;color:var(--link)}
+.btn.ghost:hover{background:var(--blue);color:#fff}
+.more-btn{border-radius:980px;border:1px solid var(--blue);color:var(--link);background:transparent;padding:0 26px;min-height:44px;letter-spacing:0;font-size:15px}
+.more-btn:hover{background:var(--blue);color:#fff}
+.k-news .more,.k-news .more::after{color:var(--link);font-weight:400;letter-spacing:0;text-transform:none;font-size:14px}
+/* viewer */
+.vcard{border-radius:28px;border:0}
+.v-close{border-radius:50%}
+.bio-fig img,.panel,.k-video .v-img{border-radius:18px}
+.site-footer{background:var(--soft);color:var(--mute);border-top:1px solid var(--line)}
+.site-footer a{color:var(--link)}
+.f-thanks{color:var(--ink)}
+.sec-head{justify-items:center}.sec-head .eyebrow{justify-self:center;display:block}
+.card .v-img,.card .c-img,.card .a-img{border:0}
+.card-btn>.v-img{border-bottom:0}
