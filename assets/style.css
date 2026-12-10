@@ -860,3 +860,32 @@ html[lang=ja] .sec-head h2{letter-spacing:.01em}
   .g-concert .c-txt time{font-size:10px;letter-spacing:0}
   .g-concert .c-sub{display:none}
 }
+
+/* news cards on desktop: date and "read more" on one row, shorter cards */
+@media (min-width:641px){
+  .k-news .card-btn{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding:14px 18px;min-height:0}
+  .k-news time{grid-column:1;grid-row:1}
+  .k-news .more{grid-column:2;grid-row:1;white-space:nowrap}
+  .k-news strong{grid-column:1/-1;grid-row:2;font-size:15px;-webkit-line-clamp:2}
+}
+
+/* top page biography: slim block, small photo on the left, pulled up */
+main:not(.sub-main) #biography{padding:clamp(28px,3.5vw,48px) 0}
+main:not(.sub-main) #biography .sec-head{margin-bottom:18px}
+.bio.short{grid-template-columns:150px 1fr;gap:clamp(20px,3vw,40px);align-items:center}
+.bio.short .bio-fig{position:static;margin:0}
+.bio.short .bio-fig img{max-width:150px;width:150px;height:auto}
+.bio.short .bio-fig figcaption{margin-top:10px;font-size:11px;letter-spacing:.2em}
+.bio.short .pull{font-size:clamp(18px,2.2vw,26px);margin-bottom:14px;padding-left:16px;border-left-width:3px}
+.bio.short .cols p{margin-bottom:0}
+.bio.short .bio-role{margin-top:12px;padding-top:12px}
+.bio.short .bio-go{margin-top:12px}
+@media (max-width:760px){
+  .bio.short{grid-template-columns:96px 1fr;gap:14px;align-items:start}
+  .bio.short .bio-fig{display:block}
+  .bio.short .bio-fig img{max-width:96px;width:96px}
+  .bio.short .bio-fig figcaption{display:none}
+  .bio.short .pull{font-size:15px;margin-bottom:8px;padding-left:10px;border-left-width:2px}
+  .bio.short .cols p{font-size:13.5px;line-height:1.7}
+  .bio.short .bio-role{font-size:12.5px;margin-top:8px;padding-top:8px}
+}
