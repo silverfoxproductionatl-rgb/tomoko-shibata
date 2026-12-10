@@ -154,7 +154,7 @@ function page(l, sub = false) {
   const next = CONCERTS.find(c => c.upcoming);
   const nextIdx = CONCERTS.indexOf(next);
   const nav = u.nav.map(([id, t]) => `<li><a href="${home}#${id}" data-nav="${id}">${esc(t)}</a></li>`).join('');
-  const slides = HERO.map((h, i) => `<div class="slide${i === 0 ? ' on' : ''}" style="--pos:${h.pos};--pos-t:${h.pos.split(' ')[0]} ${Math.max(0, parseFloat(h.pos.split(' ')[1]) - 23)}%"><img src="${prefix}${h.src}" alt="" width="2560" height="500" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false"></div>`).join('');
+  const slides = HERO.map((h, i) => `<div class="slide${i === 0 ? ' on' : ''}" style="--pos:${h.pos};--pos-t:${h.pos.split(' ')[0]} ${Math.max(0, parseFloat(h.pos.split(" ")[1]) - 45)}%"><img src="${prefix}${h.src}" alt="" width="2560" height="500" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false"></div>`).join('');
   const nextCard = next ? `<div class="next-card reveal" id="next" aria-label="${esc(u.next)}">
 <div class="next-img">${img(prefix + next.img, pick(next.title, l), 656, 1000)}</div>
 <div class="next-body"><p class="eyebrow">${esc(u.next)}</p><p class="next-date"><time datetime="${next.date}">${esc(u.dateFmt(next.date) + u.dow(next))}</time></p><p class="count" data-date="${next.date}" data-today="${l === 'ja' ? '本日開催' : 'Today'}" data-one="${l === 'ja' ? 'あと{n}日' : '{n} day to go'}" data-many="${l === 'ja' ? 'あと{n}日' : '{n} days to go'}" hidden></p>

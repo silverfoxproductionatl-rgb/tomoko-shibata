@@ -919,4 +919,4 @@ main:not(.sub-main) #biography .sec-head{margin-bottom:18px}
 }
 
 /* tablets: hero photos sit about 8% lower in the frame */
-@media (min-width:641px) and (max-width:1100px){.slide img{object-position:var(--pos-t,50% 27%)}}
+@media (min-width:641px) and (max-width:1100px){.slide img{object-position:var(--pos-t,50% 5%)}}
