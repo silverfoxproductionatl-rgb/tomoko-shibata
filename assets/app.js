@@ -109,6 +109,48 @@
   const bm = $('.bio-more');
   if (bm) bm.addEventListener('click', () => { const t = bm.closest('.bio-text'); const on = t.classList.toggle('open'); bm.setAttribute('aria-expanded', on); bm.textContent = on ? bm.dataset.less : bm.dataset.more; if (!on) $('#biography').scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); });
 
+  /* ---------- small delights (all skipped when motion is reduced) ---------- */
+  /* curtain, first visit of the session only */
+  const cur = $('.curtain'); let base = 0;
+  if (cur) {
+    let seen = false; try { seen = sessionStorage.getItem('tsCurtain') === '1'; sessionStorage.setItem('tsCurtain', '1'); } catch (e) {}
+    if (reduce || seen) cur.remove();
+    else { cur.classList.add('play'); base = 1.2; requestAnimationFrame(() => requestAnimationFrame(() => cur.classList.add('go'))); setTimeout(() => cur.remove(), 2600); }
+  }
+  /* name appears letter by letter */
+  const nm = $('.h1-main');
+  if (nm && !reduce) {
+    const txt = nm.textContent; nm.setAttribute('aria-label', txt); nm.classList.add('split'); nm.style.setProperty('--base', base + 's'); nm.textContent = '';
+    [...txt].forEach((c, i) => { const s = doc.createElement('span'); s.setAttribute('aria-hidden', 'true'); s.className = c === ' ' ? 'sp' : 'ch'; s.style.setProperty('--i', i); s.textContent = c === ' ' ? '\u00a0' : c; nm.appendChild(s); });
+  }
+  /* pull quote lights up with scroll */
+  const pq = $('.pull');
+  if (pq && !reduce) {
+    const t = pq.textContent; pq.setAttribute('aria-label', t); pq.textContent = '';
+    const parts = /\s/.test(t) ? t.split(/(\s+)/) : [...t];
+    const ws = parts.map(p => { if (/^\s+$/.test(p)) { pq.appendChild(doc.createTextNode(p)); return null; } const s = doc.createElement('span'); s.className = 'w'; s.setAttribute('aria-hidden', 'true'); s.textContent = p; pq.appendChild(s); return s; }).filter(Boolean);
+    const upd = () => { const r = pq.getBoundingClientRect(), h = innerHeight; const p = Math.min(1, Math.max(0, (h * .9 - r.top) / (h * .5))); const k = Math.round(p * ws.length); ws.forEach((w, i) => w.classList.toggle('on', i < k)); };
+    addEventListener('scroll', upd, { passive: true }); upd();
+  }
+  /* staff draws itself */
+  const staff = $('.staff');
+  if (staff && 'IntersectionObserver' in window) { const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { staff.classList.add('in'); so.disconnect(); } }), { threshold: .3 }); setTimeout(() => so.observe(staff), base * 1000); }
+  /* countdown to the next concert */
+  const cd = $('.count');
+  if (cd) {
+    const [y, m, d] = cd.dataset.date.split('-').map(Number); const now = new Date();
+    const n = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    if (n === 0) { cd.textContent = cd.dataset.today; cd.hidden = false; }
+    else if (n > 0) { cd.textContent = (n === 1 ? cd.dataset.one : cd.dataset.many).replace('{n}', n); cd.hidden = false; }
+  }
+  /* musical notes: cursor trail and logo tap */
+  const glyphs = ['\u266a', '\u266b', '\u2669'];
+  const note = (x, y, big) => { const s = doc.createElement('span'); s.className = 'note-fx'; s.textContent = glyphs[Math.floor(Math.random() * 3)]; s.style.left = x + 'px'; s.style.top = y + 'px'; s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px'); s.style.setProperty('--r', (Math.random() * 40 - 20) + 'deg'); if (big) s.style.fontSize = (18 + Math.random() * 10) + 'px'; doc.body.appendChild(s); setTimeout(() => s.remove(), 1600); };
+  if (!reduce) {
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches) { let last = 0; addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || st) return; const t = performance.now(); if (t - last < 110) return; last = t; if (Math.random() < .55) note(e.clientX + 8, e.clientY + 8); }, { passive: true }); }
+    $$('.brand').forEach(b => b.addEventListener('click', e => { const r = e.currentTarget.getBoundingClientRect(); for (let i = 0; i < 6; i++) setTimeout(() => note(r.left + 16 + Math.random() * 24, r.top + 16, true), i * 90); }));
+  }
+
   /* keyboard */
   doc.addEventListener('keydown', e => {
     if (!st) return;

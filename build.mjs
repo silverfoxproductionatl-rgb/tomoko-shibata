@@ -135,7 +135,7 @@ function videoCard(v, l, u, prefix) {
   const thumb = prefix + v.img;
   const media = `<button class="yt-play" type="button" data-yt="${v.id}" aria-label="${esc(u.play + ': ' + title)}">${img(thumb, title, 480, 360)}<span class="play-icon" aria-hidden="true"></span></button>`;
   const body = `<p class="kicker">${esc(v.date)}</p><h3>${esc(title)}</h3><div class="actions">${btn('https://www.youtube.com/watch?v=' + v.id, u.watch, 'ghost', true)}</div>`;
-  return `<li class="card k-video"><button class="card-btn" type="button" data-open aria-haspopup="dialog"><span class="v-img">${img(thumb, '', 480, 360)}<span class="play-icon" aria-hidden="true"></span></span><span class="v-txt"><time>${esc(v.date)}</time><strong>${esc(title)}</strong></span></button>${detailWrap({ media, ar: '16 / 9', body, layout: 'stack', label: title })}</li>`;
+  return `<li class="card k-video"><button class="card-btn" type="button" data-open aria-haspopup="dialog"><span class="v-img">${img(thumb, '', 480, 360)}<span class="play-icon" aria-hidden="true"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span><span class="v-txt"><time>${esc(v.date)}</time><strong>${esc(title)}</strong></span></button>${detailWrap({ media, ar: '16 / 9', body, layout: 'stack', label: title })}</li>`;
 }
 
 function limited(listHtml, block, l) {
@@ -153,7 +153,7 @@ function page(l) {
   const slides = HERO.map((h, i) => `<div class="slide${i === 0 ? ' on' : ''}" style="--pos:${h.pos}"><img src="${prefix}${h.src}" alt="" width="2560" height="500" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false"></div>`).join('');
   const nextBlock = next ? `<section class="next" id="next" aria-label="${esc(u.next)}"><div class="wrap"><div class="next-card reveal">
 <div class="next-img">${img(prefix + next.img, pick(next.title, l), 656, 1000)}</div>
-<div class="next-body"><p class="eyebrow">${esc(u.next)}</p><p class="next-date"><time datetime="${next.date}">${esc(u.dateFmt(next.date) + u.dow(next))}</time></p>
+<div class="next-body"><p class="eyebrow">${esc(u.next)}</p><p class="next-date"><time datetime="${next.date}">${esc(u.dateFmt(next.date) + u.dow(next))}</time></p><p class="count" data-date="${next.date}" data-today="${l === 'ja' ? '本日開催' : 'Today'}" data-one="${l === 'ja' ? 'あと{n}日' : '{n} day to go'}" data-many="${l === 'ja' ? 'あと{n}日' : '{n} days to go'}" hidden></p>
 <h2>${esc(pick(next.title, l))}</h2>
 <p class="next-meta">${esc(pick(next.time, l))}<br>${esc(pick(next.venue, l))}</p><p class="next-cast">${esc(pick(next.cast, l))}</p>
 <div class="actions"><button class="btn" type="button" data-open-card="concerts:${nextIdx}">${esc(u.details)}</button>${btn('mailto:' + SITE.mail, u.inquire, 'ghost')}${btn('tel:' + SITE.telHref, u.call + ' ' + SITE.tel, 'ghost')}</div></div></div></div></section>` : '';
@@ -170,6 +170,7 @@ function page(l) {
 ${head(l, u, prefix)}
 </head>
 <body>
+<div class="curtain" aria-hidden="true"><i></i><i></i></div>
 <a class="skip" href="#main">${l === 'ja' ? '本文へ' : 'Skip to content'}</a>
 <header class="site-header" id="siteHeader"><div class="hbar">
 <a class="brand" href="#top" aria-label="${esc(u.brand)}"><span class="mark" aria-hidden="true">TS</span><span class="bn"><b>${esc(u.brand)}</b><i>${esc(u.brandSub)}</i></span></a>
@@ -181,6 +182,7 @@ ${head(l, u, prefix)}
 <div class="slides" aria-hidden="true">${slides}</div><div class="hero-shade" aria-hidden="true"></div>
 <div class="hero-inner"><p class="eyebrow">${esc(u.role)}</p><h1><span class="h1-main">${esc(l === 'ja' ? '柴田智子' : 'Tomoko Shibata')}</span><span class="h1-sub" lang="${l === 'ja' ? 'en' : 'ja'}">${esc(l === 'ja' ? 'Tomoko Shibata' : '柴田智子')}</span></h1>
 <p class="tagline">${esc(u.tagline)}</p><div class="actions"><a class="btn" href="#next">${esc(u.heroBtn1)}</a><a class="btn ghost" href="#contact">${esc(u.heroBtn2)}</a></div></div>
+<div class="staff" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span class="n" style="--x:6%;--l:1;--d:0ms">♪</span><span class="n" style="--x:15%;--l:3;--d:160ms">♫</span><span class="n" style="--x:24%;--l:0;--d:320ms">♪</span><span class="n" style="--x:33%;--l:2;--d:480ms">♩</span><span class="n" style="--x:43%;--l:4;--d:640ms">♪</span><span class="n" style="--x:52%;--l:1;--d:800ms">♫</span><span class="n" style="--x:61%;--l:3;--d:960ms">♪</span><span class="n" style="--x:71%;--l:0;--d:1120ms">♩</span><span class="n" style="--x:80%;--l:2;--d:1280ms">♫</span><span class="n" style="--x:90%;--l:4;--d:1440ms">♪</span></div>
 <a class="scroll" href="#next" aria-label="${u.scroll}"><span></span></a>
 </section>
 ${nextBlock}
@@ -193,6 +195,7 @@ ${sec('videos', u.secVideos, l, `${limited(`<ul class="grid g-video" data-block=
 ${sec('contact', u.secContact, l, `<p class="lead-in reveal">${esc(u.contactLead)}</p><ul class="contacts">${contacts}</ul><div class="actions reveal">${btn('mailto:' + SITE.mail, u.inquire)}${btn('tel:' + SITE.telHref, u.call + ' ' + SITE.tel, 'ghost')}${btn(SITE.store, u.store, 'ghost', true)}</div>`)}
 </main>
 <footer class="site-footer"><div class="wrap">
+<p class="f-thanks">${l === 'ja' ? 'お聴きくださり、ありがとうございます。' : 'Thank you for listening.'}</p>
 <div class="f-top"><a class="brand" href="#top"><span class="mark" aria-hidden="true">TS</span><span class="bn"><b>${esc(u.brand)}</b><i>${esc(u.brandSub)}</i></span></a>
 <ul class="f-links"><li><a href="${SITE.orig}/" target="_blank" rel="noopener">${esc(u.foot.orig)}</a></li><li><a href="${SITE.blog}" target="_blank" rel="noopener">${esc(u.foot.blog)}</a></li><li><a href="${SITE.tspi}" target="_blank" rel="noopener">${esc(u.foot.tspi)}</a></li></ul></div>
 <p class="f-note">${esc(u.foot.note)}</p>

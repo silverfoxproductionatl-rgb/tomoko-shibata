@@ -473,3 +473,66 @@ html[lang=en] .pull{font-weight:400}
   .f-bottom{margin-top:14px;padding-top:12px;gap:6px;font-size:11.5px}
   .credit{font-size:12.5px}
 }
+
+/* ===== little touches: music, voice, light ===== */
+/* curtain (first visit only) */
+.curtain{display:none}
+.curtain.play{display:block;position:fixed;inset:0;z-index:300;pointer-events:none}
+.curtain i{position:absolute;top:0;bottom:0;width:50.5%;background:var(--ink);transition:transform 1.6s .35s var(--slow)}
+.curtain i:first-child{left:0}.curtain i:last-child{right:0}
+.curtain.go i:first-child{transform:translateX(-101%)}.curtain.go i:last-child{transform:translateX(101%)}
+/* name rises letter by letter */
+.h1-main.split{animation:none;display:flex;flex-wrap:wrap}
+.h1-main .ch{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(8px);animation:chIn 1.4s var(--ease) forwards;animation-delay:calc(var(--i) * 110ms + var(--base,0s))}
+.h1-main .sp{width:.28em}
+@keyframes chIn{to{opacity:1;transform:none;filter:none}}
+/* pull quote lights up word by word */
+.pull .w{opacity:.16;transition:opacity .7s}
+.pull .w.on{opacity:1}
+/* staff band under the headline */
+.staff{order:1;position:relative;width:min(1320px,100% - var(--gut)*2);height:78px;margin:0 auto clamp(14px,2vw,28px)}
+.staff i{position:absolute;left:0;right:0;height:1px;background:var(--ink);opacity:.55;transform:scaleX(0);transform-origin:left;transition:transform 2.2s var(--slow)}
+.staff i:nth-child(1){top:8px}.staff i:nth-child(2){top:22px}.staff i:nth-child(3){top:36px}.staff i:nth-child(4){top:50px}.staff i:nth-child(5){top:64px}
+.staff .n{position:absolute;left:var(--x);top:calc(8px + var(--l) * 14px - 17px);font-size:30px;line-height:1;opacity:0;transform:translateY(10px);transition:opacity 1s var(--d),transform 1.2s var(--d) var(--ease)}
+.js .staff.in i{transform:none}
+.js .staff.in i:nth-child(2){transition-delay:.15s}.js .staff.in i:nth-child(3){transition-delay:.3s}.js .staff.in i:nth-child(4){transition-delay:.45s}.js .staff.in i:nth-child(5){transition-delay:.6s}
+.js .staff.in .n{opacity:1;transform:none;transition-delay:calc(var(--d) + 1.2s)}
+.staff .n{animation:bob 5s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes bob{50%{margin-top:-4px}}
+html:not(.js) .staff i{transform:none}
+html:not(.js) .staff .n{opacity:1}
+/* heading rule is a single staff line ending in a note head */
+.rule{position:relative;height:1px;width:96px;overflow:visible}
+.rule::after{content:"";position:absolute;right:-5px;top:-4px;width:9px;height:8px;border-radius:50%;background:var(--ink);transform:rotate(-20deg)}
+/* spotlight sweep on flyers and covers */
+.c-img::after,.a-img::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.65) 50%,transparent 62%);transform:translateX(-130%);transition:transform 1.1s var(--ease)}
+.a-img{position:relative}
+.card:hover .c-img::after,.card:hover .a-img::after{transform:translateX(130%)}
+/* equalizer on video thumbnails */
+.eq{position:absolute;left:12px;bottom:10px;display:flex;align-items:flex-end;gap:3px;height:22px;opacity:0;transition:opacity .4s}
+.eq i{width:3px;height:100%;background:#fff;transform-origin:bottom;transform:scaleY(.2);box-shadow:0 0 0 1px rgba(10,10,10,.25)}
+.card:hover .eq,.card:focus-within .eq{opacity:1}
+.card:hover .eq i{animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.3s!important}.eq i:nth-child(3){animation-delay:-.6s!important}.eq i:nth-child(4){animation-delay:-.15s!important}.eq i:nth-child(5){animation-delay:-.45s!important}
+@keyframes eq{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
+/* slow push in on portrait and next flyer */
+.reveal.in .next-img img,.reveal.in.bio-fig img{animation:push 18s ease-out forwards}
+.next-img,.bio-fig{overflow:hidden}
+@keyframes push{from{transform:scale(1)}to{transform:scale(1.06)}}
+.bio-fig img{overflow:hidden}
+/* countdown */
+.count{display:inline-block;margin-top:6px;font-family:var(--disp);font-size:14px;letter-spacing:.18em;border:1px solid var(--ink);padding:4px 12px}
+.count[hidden]{display:none}
+/* note cursor and logo notes */
+.note-fx{position:fixed;z-index:250;pointer-events:none;font-size:18px;line-height:1;color:var(--ink);opacity:.8;animation:noteUp 1.5s ease-out forwards}
+@keyframes noteUp{to{opacity:0;transform:translate(var(--dx,0),-46px) rotate(var(--r,0deg))}}
+.f-thanks{font-family:var(--disp);font-style:italic;font-size:clamp(20px,3vw,30px);margin-bottom:28px;letter-spacing:.04em}
+html[lang=ja] .f-thanks{font-style:normal;font-family:var(--body);font-size:clamp(16px,2.4vw,22px);letter-spacing:.12em}
+@media (max-width:640px){.staff{height:64px}.staff .n{font-size:24px}.f-thanks{margin-bottom:16px}}
+@media (prefers-reduced-motion:reduce){
+  .curtain{display:none!important}
+  .h1-main .ch{opacity:1;transform:none;filter:none;animation:none}
+  .pull .w{opacity:1}
+  .staff i{transform:none}.staff .n{opacity:1;transform:none;animation:none}
+  .note-fx{display:none}
+}
