@@ -150,7 +150,7 @@ function page(l) {
   const u = UI[l], prefix = l === 'en' ? '../' : '';
   const next = CONCERTS.find(c => c.upcoming);
   const nextIdx = CONCERTS.indexOf(next);
-  const nav = u.nav.map(([id, t]) => `<li><a href="#${id}" data-nav="${id}">${esc(t)}</a></li>`).join('') + `<li class="cta"><a href="#contact" data-nav="contact">${esc(u.contactNav)}</a></li>`;
+  const nav = u.nav.map(([id, t]) => `<li><a href="#${id}" data-nav="${id}">${esc(t)}</a></li>`).join('');
   const slides = HERO.map((h, i) => `<div class="slide${i === 0 ? ' on' : ''}" style="--pos:${h.pos}"><img src="${prefix}${h.src}" alt="" width="2560" height="500" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false"></div>`).join('');
   const nextCard = next ? `<div class="next-card reveal" id="next" aria-label="${esc(u.next)}">
 <div class="next-img">${img(prefix + next.img, pick(next.title, l), 656, 1000)}</div>
@@ -176,6 +176,7 @@ ${head(l, u, prefix)}
 <header class="site-header" id="siteHeader"><div class="hbar">
 <a class="brand" href="#top" aria-label="${esc(u.brand)}"><span class="mark" aria-hidden="true">TS</span><span class="bn"><b>${esc(u.brand)}</b><i>${esc(u.brandSub)}</i></span></a>
 <nav class="gnav" aria-label="${l === 'ja' ? 'メインメニュー' : 'Main menu'}"><ul>${nav}</ul></nav>
+<a class="hcta" href="#contact" data-nav="contact">${esc(u.contactNav)}</a>
 <a class="lang" href="${u.otherHref}" hreflang="${l === 'ja' ? 'en' : 'ja'}" lang="${l === 'ja' ? 'en' : 'ja'}" data-lang-switch><span class="cur">${u.thisCode}</span><span class="sep">/</span><span>${u.otherCode}</span></a>
 </div></header>
 <main id="main">
