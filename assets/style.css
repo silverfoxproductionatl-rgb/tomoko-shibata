@@ -1,5 +1,5 @@
 /* Tomoko Shibata. Concept: minimal and clean, black on white, photo first.
-   D04 B04 / S01 C05 K04 G02 H04 L02 P01 M03 BG1 CP1 T03 A05 */
+   D04 B04 / S01 C05 K04 G02 H04 L03 P01 M03 BG1 CP1 T03 A05 */
 :root{
   --bg:#fff;--ink:#0a0a0a;--mute:#585858;--soft:#f1f1f1;--line:#0a0a0a;--hair:rgba(10,10,10,.16);
   --ease:cubic-bezier(.19,1,.22,1);--slow:cubic-bezier(.65,0,.35,1);
@@ -409,3 +409,28 @@ html[lang=en] .pull{font-weight:400}
   .g-concert>li,.g-album>li,.g-video>li{width:calc((100% - 16px)/2)}
   .g-news>li,.g-series>li{width:100%}
 }
+
+/* ===== L03 Uniform Grid: same alignment everywhere ===== */
+.sec:nth-of-type(even) .sec-head{text-align:left}
+.sec:nth-of-type(even) .sec-head .eyebrow{justify-content:flex-start}
+.sec:nth-of-type(even) .rule{margin-left:0}
+.h1-sub{align-self:flex-start;padding-right:0;padding-left:clamp(0px,9vw,150px)}
+
+/* discography: two even columns on desktop and tablet, cover beside text */
+@media (min-width:641px){
+  .g-album{max-width:960px;margin-inline:auto;gap:clamp(24px,3vw,40px)}
+  .g-album>li{width:calc((100% - clamp(24px,3vw,40px))/2)}
+  .k-album .card-btn{flex-direction:row;align-items:stretch}
+  .k-album .a-img{flex:none;width:170px;height:170px;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--hair)}
+  .k-album .a-txt{justify-content:center;padding:16px 20px}
+  .k-album strong{min-height:0}
+}
+@media (min-width:641px) and (max-width:860px){.k-album .a-img{width:130px;height:auto}}
+
+/* concert series: smaller and quieter (the source banners are low resolution) */
+.g-series{max-width:960px;margin-inline:auto}
+.g-series>li{width:min(100%,300px)}
+.k-series img{filter:grayscale(1);opacity:.85}
+.k-series:hover img{filter:none;opacity:1}
+.k-series strong{font-size:14px;left:14px;right:14px;bottom:10px}
+@media (max-width:640px){.g-series>li{width:min(100%,300px)}}
