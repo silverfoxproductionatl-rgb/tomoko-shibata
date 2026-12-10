@@ -181,7 +181,7 @@ ${head(l, u, prefix)}
 <section class="hero" id="top" aria-label="${esc(u.brand)}">
 <div class="slides" aria-hidden="true">${slides}</div><div class="hero-shade" aria-hidden="true"></div>
 <div class="hero-inner"><p class="eyebrow">${esc(u.role)}</p><h1><span class="h1-main">${esc(l === 'ja' ? '柴田智子' : 'Tomoko Shibata')}</span><span class="h1-sub" lang="${l === 'ja' ? 'en' : 'ja'}">${esc(l === 'ja' ? 'Tomoko Shibata' : '柴田智子')}</span></h1>
-<p class="tagline">${esc(u.tagline)}</p><div class="actions"><a class="btn" href="#next">${esc(u.heroBtn1)}</a><a class="btn ghost" href="#contact">${esc(u.heroBtn2)}</a></div></div>
+<p class="tagline">${esc(u.tagline)}</p></div>
 <div class="staff" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span class="n" style="--x:6%;--l:1;--d:0ms">♪</span><span class="n" style="--x:15%;--l:3;--d:160ms">♫</span><span class="n" style="--x:24%;--l:0;--d:320ms">♪</span><span class="n" style="--x:33%;--l:2;--d:480ms">♩</span><span class="n" style="--x:43%;--l:4;--d:640ms">♪</span><span class="n" style="--x:52%;--l:1;--d:800ms">♫</span><span class="n" style="--x:61%;--l:3;--d:960ms">♪</span><span class="n" style="--x:71%;--l:0;--d:1120ms">♩</span><span class="n" style="--x:80%;--l:2;--d:1280ms">♫</span><span class="n" style="--x:90%;--l:4;--d:1440ms">♪</span></div>
 <a class="scroll" href="#next" aria-label="${u.scroll}"><span></span></a>
 </section>
