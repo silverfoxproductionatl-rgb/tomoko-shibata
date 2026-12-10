@@ -41,8 +41,8 @@ export const NEWS = [
   { id: 524, date: '2026.01.20',
     title: { ja: '文化放送「志の輔ラジオ 落語DEデート。」の収録を終えました', en: 'Recording finished for Bunka Hoso "Shinosuke Radio: Rakugo DE Date"' },
     body: {
-      ja: ['文化放送 1月25日（土）7:00〜7:55 ON AIR。', '人気落語家・立川志の輔さんの番組収録を行いました。志の輔さんと柴田智子の落語DEデートは970人目という人気番組です。', 'リリースCD「Songs for Japan」のお話や、ニューヨーク〜ミラノ〜日本〜9.11テロなど、これまであまり語られなかった秘話も聞くことができます。', 'パソコンや携帯で、放送後1週間はradikoでお聴きいただけます。'],
-      en: ['On air on Bunka Hoso, Saturday, January 25, 7:00 to 7:55.', 'Tomoko recorded an episode of Tachikawa Shinosuke\'s popular radio show. It is the 970th guest of the series.', 'She talks about her CD "Songs for Japan" and stories rarely told before, from New York and Milan to Japan and the September 11 attacks.', 'You can listen on radiko for one week after the broadcast.'] } },
+      ja: ['文化放送 1月25日（土）7:00〜7:55 ON AIR。', '人気落語家・立川志の輔さんの番組収録を行いました。志の輔さんと柴田智子の落語DEデートは970人目という人気番組です。', 'リリースCD「Songs of Japan」のお話や、ニューヨーク〜ミラノ〜日本〜9.11テロなど、これまであまり語られなかった秘話も聞くことができます。', 'パソコンや携帯で、放送後1週間はradikoでお聴きいただけます。'],
+      en: ['On air on Bunka Hoso, Saturday, January 25, 7:00 to 7:55.', 'Tomoko recorded an episode of Tachikawa Shinosuke\'s popular radio show. It is the 970th guest of the series.', 'She talks about her CD "Songs of Japan" and stories rarely told before, from New York and Milan to Japan and the September 11 attacks.', 'You can listen on radiko for one week after the broadcast.'] } },
   { id: 523, date: '2026.01.18',
     title: { ja: 'オペラ『椿姫』〜 Message from Violetta 〜', en: 'Opera "La Traviata": Message from Violetta' },
     body: {
@@ -205,6 +205,14 @@ export const BIO = {
 // ---------- Discography ----------
 const alb = (n, f) => asset(`album-${n}.jpg`, `${SRC}/discography/img/${n}.jpg`);
 export const ALBUMS = [
+  { n: 8, year: '2025', cat: 'TSPI2025 / Florestan',
+    img: asset('album-8.jpg', 'https://img.hmv.co.jp/image/jacket/800/0000160/6/6/913.jpg'),
+    title: { ja: 'Songs of Japan 〜あすへの言葉', en: 'Songs of Japan: Words for Tomorrow' },
+    who: { ja: '柴田智子（ソプラノ）／追川礼章（ピアノ）', en: 'Tomoko Shibata (soprano) / Ayatoshi Oikawa (piano)' },
+    notes: { ja: ['言葉と音楽で心を届ける。魂の日本語アルバム。', 'CDリリース記念ライブ：2025年9月15日（月・祝）自由が丘オペラハウス'], en: ['Delivering feelings through words and music. A Japanese language album from the heart.', 'CD release live: Monday, September 15, 2025, at Jiyugaoka Opera House.'] },
+    tracks: {
+      ja: ['上を向いて歩こう', 'いのちの歌', 'あすへの言葉', '手紙〜愛するあなたへ〜', 'カレリアの丘', '星めぐりの歌', 'Candle Moon〜月の灯〜', 'サイレントソング', '逝かないで'],
+      en: ['Look at the Sky', 'Living Grace', 'Words for Tomorrow', 'My precious letter', 'Hills of Karelia', 'A ballade of the stars journey', 'Candle Moon', 'Silent Song', 'Leave Me Not'] } },
   { n: 1, year: '2009.9.11', cat: 'JYOZ-2001',
     title: { ja: 'マイ・アメリカン・ドリーム 〜シルバー・アリア〜', en: 'My American Dream: Silver Aria' },
     who: { ja: '柴田智子（ソプラノ）／リン・ベイカー（ピアノ）', en: 'Tomoko Shibata (soprano) / Lynn Baker (piano)' },
@@ -238,7 +246,7 @@ export const ALBUMS = [
     title: { ja: '魔女の宅急便（サウンド・トラック）', en: 'Kiki\'s Delivery Service (Sound Track)' },
     who: { ja: '柴田智子／赤坂晃／工藤夕貴／鳳蘭／山本隆則 ほか', en: 'Tomoko Shibata, Akira Akasaka, Yuki Kudo, Ran Otori, Takanori Yamamoto and others' },
     notes: { ja: [], en: [] } },
-].map(a => ({ ...a, img: alb(a.n) }));
+].map(a => ({ ...a, img: a.img || alb(a.n) }));
 
 // ---------- Concert series ----------
 const ser = n => asset(`series-${n}.jpg`, `${SRC}/concert_projects/img/0${n}.jpg`);

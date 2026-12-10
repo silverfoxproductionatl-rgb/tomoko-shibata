@@ -114,11 +114,10 @@
   if (bm) bm.addEventListener('click', () => { const t = bm.closest('.bio-text'); const on = t.classList.toggle('open'); bm.setAttribute('aria-expanded', on); bm.textContent = on ? bm.dataset.less : bm.dataset.more; if (!on) $('#biography').scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); });
 
   /* ---------- small delights (all skipped when motion is reduced) ---------- */
-  /* curtain, first visit of the session only */
+  /* curtain, plays on every page load */
   const cur = $('.curtain'); let base = 0;
   if (cur) {
-    let seen = false; try { seen = sessionStorage.getItem('tsCurtain') === '1'; sessionStorage.setItem('tsCurtain', '1'); } catch (e) {}
-    if (reduce || seen) cur.remove();
+    if (reduce) cur.remove();
     else {
       cur.classList.add('play'); base = 3.6;
       const timers = []; const end = () => { timers.forEach(clearTimeout); cur.classList.add('out'); setTimeout(() => cur.remove(), 700); };

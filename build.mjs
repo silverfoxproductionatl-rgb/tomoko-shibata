@@ -119,7 +119,8 @@ function newsCard(n, l, u) {
 
 function albumCard(a, l, u, prefix) {
   const title = pick(a.title, l);
-  const tr = a.tracks ? `<h4>${esc(u.tracks)}</h4><ol class="tracks">${a.tracks.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : '';
+  const trk = a.tracks && !Array.isArray(a.tracks) ? a.tracks[l] : a.tracks;
+  const tr = trk ? `<h4>${esc(u.tracks)}</h4><ol class="tracks">${trk.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : '';
   const body = `<p class="kicker">${esc([a.year, a.cat].filter(Boolean).join('　·　'))}</p><h3>${esc(title)}</h3><p class="who">${esc(pick(a.who, l))}</p>${P(a.notes[l])}${tr}`;
   return `<li class="card k-album"><button class="card-btn" type="button" data-open aria-haspopup="dialog"><span class="a-img">${img(prefix + a.img, '', 170, 170)}</span><span class="a-txt"><strong>${esc(title)}</strong><span class="c-sub">${esc(a.year || a.cat.split(' / ')[0])}</span></span></button>${detailWrap({ media: img(prefix + a.img, title, 170, 170), body, layout: 'split-sq', label: title })}</li>`;
 }
