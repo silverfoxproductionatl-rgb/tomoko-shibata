@@ -99,6 +99,10 @@
     if (ul) open($$(':scope > li', ul), +idx, b);
   }));
 
+  /* the whole next concert card opens the same viewer as its Details button */
+  const nc = $('.next-card');
+  if (nc) nc.addEventListener('click', e => { if (e.target.closest('a,button')) return; const b = $('[data-open-card]', nc); if (b) b.click(); });
+
   /* see more / show fewer */
   $$('.more-btn').forEach(b => b.addEventListener('click', () => {
     const ul = $(`ul[data-block="${b.dataset.expand}"]`); const on = ul.classList.toggle('expanded');
