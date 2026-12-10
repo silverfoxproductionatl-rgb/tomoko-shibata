@@ -223,4 +223,28 @@
   /* trackpad: horizontal wheel flips cards */
   let wl = 0;
   vcard.addEventListener('wheel', e => { if (!st || Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.6 || Math.abs(e.deltaX) < 40) return; const now = Date.now(); if (now - wl < 600) return; wl = now; e.preventDefault(); go(e.deltaX > 0 ? 1 : -1); }, { passive: false });
+
+  /* December only: soft snow and little gold stars drift down (never blocks taps, stops when motion is reduced) */
+  if (!reduce && (new Date().getMonth() === 11 || /[?&]xmas=1/.test(location.search))) {
+    const cv = document.createElement('canvas'); cv.className = 'snow'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+    const cx = cv.getContext('2d'); let W = 0, H = 0, dpr = 1, ps = [], run = true;
+    const mk = (top) => { const star = Math.random() < .18; return { x: Math.random() * W, y: top ? -20 : Math.random() * H, r: star ? 6 + Math.random() * 5 : 1.6 + Math.random() * 3.2, v: (star ? .35 : .45) + Math.random() * .8, ph: Math.random() * 6.28, sw: .4 + Math.random() * .9, star }; };
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); const n = Math.round(Math.min(70, Math.max(26, W / 16))); while (ps.length < n) ps.push(mk(false)); ps.length = n; };
+    size(); addEventListener('resize', size);
+    document.addEventListener('visibilitychange', () => { run = !document.hidden; if (run) requestAnimationFrame(tick); });
+    let t0 = 0;
+    function tick(t) {
+      if (!run) return;
+      const dt = Math.min(2.5, (t - t0) / 16.7 || 1); t0 = t;
+      cx.clearRect(0, 0, W, H);
+      for (const p of ps) {
+        p.y += p.v * dt; p.ph += .012 * dt; p.x += Math.sin(p.ph) * p.sw * .5 * dt;
+        if (p.y > H + 20) Object.assign(p, mk(true));
+        if (p.star) { cx.save(); cx.translate(p.x, p.y); cx.rotate(p.ph); cx.fillStyle = 'rgba(201,162,74,.85)'; cx.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? p.r * .28 : p.r; cx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } cx.closePath(); cx.fill(); cx.restore(); }
+        else { cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fillStyle = 'rgba(255,255,255,.95)'; cx.shadowColor = 'rgba(110,130,165,.55)'; cx.shadowBlur = 4; cx.fill(); cx.shadowBlur = 0; }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
 })();

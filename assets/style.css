@@ -832,3 +832,6 @@ html[lang=ja] .sec-head h2{letter-spacing:.01em}
 
 /* phone: footer thank-you stays on one line */
 @media (max-width:640px){html[lang=ja] .f-thanks{font-size:4vw;letter-spacing:.06em;white-space:nowrap}}
+
+/* December snow layer: above the page, below the header and dialogs, never catches taps */
+.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
