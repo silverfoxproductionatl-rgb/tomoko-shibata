@@ -133,7 +133,7 @@
     addEventListener('scroll', upd, { passive: true }); upd();
   }
   /* staff draws itself */
-  const staff = $('.staff');
+  const staff = $('.staff'); if (staff) { const sw = () => staff.style.setProperty('--sw', staff.clientWidth + 'px'); sw(); addEventListener('resize', sw); }
   if (staff && 'IntersectionObserver' in window) { const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { staff.classList.add('in'); so.disconnect(); } }), { threshold: .3 }); setTimeout(() => so.observe(staff), base * 1000); }
   /* countdown to the next concert */
   const cd = $('.count');
