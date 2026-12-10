@@ -903,3 +903,17 @@ main:not(.sub-main) #biography .sec-head{margin-bottom:18px}
 
 /* section labels in the burgundy accent */
 .sec-head .eyebrow{color:#7b2038}
+
+/* tablets: the next concert card stays wide and short (small flyer on the left), and the six series banners are always 3 + 3 */
+@media (min-width:641px) and (max-width:1100px){
+  .next-card{grid-template-columns:130px 1fr!important;gap:22px!important;padding:18px 22px!important;align-items:center;box-shadow:none!important}
+  .next-img{max-width:none!important;margin:0!important}
+  .next-date{font-size:24px!important;margin-top:2px}
+  .next-body h2{font-size:17px!important;margin:6px 0 8px!important}
+  .next-meta{font-size:14px;line-height:1.6}
+  .next-cast{display:none}
+  .next-body .actions{margin-top:10px}
+  .g-series{display:flex!important;flex-wrap:wrap;gap:14px!important;max-width:none!important}
+  .g-series>li{width:calc((100% - 2*14px)/3)!important}
+  .k-series strong{font-size:12px!important;left:10px!important;right:10px!important;bottom:7px!important}
+}
