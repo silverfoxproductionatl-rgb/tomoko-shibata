@@ -119,7 +119,12 @@
   if (cur) {
     let seen = false; try { seen = sessionStorage.getItem('tsCurtain') === '1'; sessionStorage.setItem('tsCurtain', '1'); } catch (e) {}
     if (reduce || seen) cur.remove();
-    else { cur.classList.add('play'); base = 1.2; requestAnimationFrame(() => requestAnimationFrame(() => cur.classList.add('go'))); setTimeout(() => cur.remove(), 2600); }
+    else {
+      cur.classList.add('play'); base = 3.6;
+      const timers = []; const end = () => { timers.forEach(clearTimeout); cur.classList.add('out'); setTimeout(() => cur.remove(), 700); };
+      timers.push(setTimeout(() => cur.classList.add('go'), 2100), setTimeout(end, 5600));
+      cur.addEventListener('click', () => { cur.classList.add('go'); base = 0; end(); });
+    }
   }
   /* name appears letter by letter */
   const nm = $('.h1-main');

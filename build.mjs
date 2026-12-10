@@ -170,7 +170,7 @@ function page(l) {
 ${head(l, u, prefix)}
 </head>
 <body>
-<div class="curtain" aria-hidden="true"><i></i><i></i></div>
+<div class="curtain" aria-hidden="true"><i></i><i></i><div class="valance"></div><div class="ct-title"><small>${esc(u.role)}</small><span>${esc(l === 'ja' ? '柴田智子' : 'Tomoko Shibata')}</span><em>${l === 'ja' ? 'Tomoko Shibata' : '柴田智子'}</em></div><b class="cn" style="--x:22%;--d:.4s">♪</b><b class="cn" style="--x:36%;--d:1s">♫</b><b class="cn" style="--x:50%;--d:.2s">♩</b><b class="cn" style="--x:64%;--d:.8s">♪</b><b class="cn" style="--x:78%;--d:1.3s">♫</b><span class="ct-skip">${l === 'ja' ? 'タップでスキップ' : 'Tap to skip'}</span></div>
 <a class="skip" href="#main">${l === 'ja' ? '本文へ' : 'Skip to content'}</a>
 <header class="site-header" id="siteHeader"><div class="hbar">
 <a class="brand" href="#top" aria-label="${esc(u.brand)}"><span class="mark" aria-hidden="true">TS</span><span class="bn"><b>${esc(u.brand)}</b><i>${esc(u.brandSub)}</i></span></a>
