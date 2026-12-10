@@ -835,3 +835,28 @@ html[lang=ja] .sec-head h2{letter-spacing:.01em}
 
 /* December snow layer: above the page, below the header and dialogs, never catches taps */
 .snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+
+/* biography: short on the top page, full text on its own page */
+.sub-main{padding-top:var(--hh);min-height:70vh}
+.bio.short .cols{columns:1}
+.bio-go,.bio-back{margin-top:22px;padding-left:0;animation:none}
+@media (max-width:760px){.bio.short .cols p{margin-bottom:.8em}}
+
+/* concerts: past events, so the cards are about half size (6 across on desktop, 3 on phones) */
+@media (min-width:641px){
+  .g-concert{--g:16px;gap:var(--g);justify-content:center}
+  .g-concert>li{width:calc((100% - 5*var(--g))/6)}
+  .g-concert>li:nth-child(even){margin-top:0}
+  .g-concert .c-txt{padding:10px 12px 12px;gap:3px}
+  .g-concert .k-concert strong,.k-concert strong{font-size:12.5px;min-height:3em}
+  .g-concert .c-txt time,.g-concert .c-sub{font-size:11px}
+}
+@media (max-width:640px){
+  .g-concert{--g:10px;gap:14px var(--g);justify-content:center}
+  .g-concert>li{width:calc((100% - 2*var(--g))/3)}
+  .g-concert>li:nth-child(even){margin-top:0}
+  .g-concert .c-txt{padding:8px 8px 10px;gap:2px}
+  .g-concert .k-concert strong,.k-concert strong{font-size:11px;line-height:1.35;min-height:0;-webkit-line-clamp:3}
+  .g-concert .c-txt time{font-size:10px;letter-spacing:0}
+  .g-concert .c-sub{display:none}
+}

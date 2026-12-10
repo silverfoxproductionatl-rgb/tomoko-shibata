@@ -66,8 +66,9 @@ const UI = {
 const pick = (o, l) => (o && typeof o === 'object' && !Array.isArray(o) ? o[l] : o);
 const img = (src, alt, w, h, extra = '') => `<img src="${esc(src)}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async" draggable="false"${extra}>`;
 
-function head(l, u, prefix) {
-  const url = SITE.repoBase + (l === 'en' ? 'en/' : '');
+function head(l, u, prefix, sub) {
+  const url = SITE.repoBase + (l === 'en' ? 'en/' : '') + (sub ? 'profile/' : '');
+  if (sub) u = { ...u, title: l === 'ja' ? 'プロフィール | 柴田智子（デザイン提案サンプル）' : 'Biography | Tomoko Shibata (Design Sample)', desc: l === 'ja' ? 'ソプラノ歌手・柴田智子のプロフィール全文。' : 'The full biography of soprano Tomoko Shibata.' };
   const ev = CONCERTS.find(c => c.upcoming);
   const ld = [
     { '@context': 'https://schema.org', '@type': 'Person', name: 'Tomoko Shibata', alternateName: '柴田智子', jobTitle: 'Soprano', url: SITE.orig + '/', sameAs: [SITE.blog, SITE.tspi], description: u.desc },
@@ -79,9 +80,9 @@ function head(l, u, prefix) {
 <meta name="description" content="${esc(u.desc)}">
 ${NOINDEX ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="robots" content="index, follow">'}
 <link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="ja" href="${SITE.repoBase}">
-<link rel="alternate" hreflang="en" href="${SITE.repoBase}en/">
-<link rel="alternate" hreflang="x-default" href="${SITE.repoBase}">
+<link rel="alternate" hreflang="ja" href="${SITE.repoBase}${sub ? 'profile/' : ''}">
+<link rel="alternate" hreflang="en" href="${SITE.repoBase}en/${sub ? 'profile/' : ''}">
+<link rel="alternate" hreflang="x-default" href="${SITE.repoBase}${sub ? 'profile/' : ''}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(u.title)}"><meta property="og:description" content="${esc(u.desc)}">
 <meta property="og:url" content="${url}"><meta property="og:image" content="${SITE.repoBase}${HERO[0].src}"><meta property="og:locale" content="${l === 'ja' ? 'ja_JP' : 'en_US'}">
 <meta name="theme-color" content="#ffffff">
@@ -141,16 +142,18 @@ function videoCard(v, l, u, prefix) {
 
 function limited(listHtml, block, l) {
   let n = 0;
-  const html = listHtml.replace(/<li class="card( dup)?/g, (m, d) => { if (d) return m; const i = n++; return '<li class="card' + (i >= 2 ? ' x-m' : '') + (i >= 4 ? ' x-d' : ''); });
+  const html = listHtml.replace(/<li class="card( dup)?/g, (m, d) => { if (d) return m; const i = n++; return '<li class="card' + (i >= (block === 'concerts' ? 3 : 2) ? ' x-m' : '') + (i >= (block === 'concerts' ? 6 : 4) ? ' x-d' : ''); });
   const lab = { concerts: ['公演をもっと見る', 'See more concerts'], news: ['ニュースをもっと見る', 'See more news'], videos: ['映像をもっと見る', 'See more videos'] }[block][l === 'ja' ? 0 : 1];
   const less = l === 'ja' ? '閉じる' : 'Show fewer';
   return html + `<div class="more-wrap"><button type="button" class="more-btn" data-expand="${block}" data-more="${esc(lab)}" data-less="${less}" aria-expanded="false"><span class="ml">${esc(lab)}</span></button></div>`;
 }
-function page(l) {
-  const u = UI[l], prefix = l === 'en' ? '../' : '';
+function page(l, sub = false) {
+  const u = { ...UI[l] }, prefix = (l === 'en' ? '../' : '') + (sub ? '../' : '');
+  const home = sub ? (l === 'en' ? prefix + 'en/' : prefix) : '';
+  if (sub) u.otherHref = l === 'en' ? '../../profile/' : '../en/profile/';
   const next = CONCERTS.find(c => c.upcoming);
   const nextIdx = CONCERTS.indexOf(next);
-  const nav = u.nav.map(([id, t]) => `<li><a href="#${id}" data-nav="${id}">${esc(t)}</a></li>`).join('');
+  const nav = u.nav.map(([id, t]) => `<li><a href="${home}#${id}" data-nav="${id}">${esc(t)}</a></li>`).join('');
   const slides = HERO.map((h, i) => `<div class="slide${i === 0 ? ' on' : ''}" style="--pos:${h.pos}"><img src="${prefix}${h.src}" alt="" width="2560" height="500" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false"></div>`).join('');
   const nextCard = next ? `<div class="next-card reveal" id="next" aria-label="${esc(u.next)}">
 <div class="next-img">${img(prefix + next.img, pick(next.title, l), 656, 1000)}</div>
@@ -159,24 +162,24 @@ function page(l) {
 <p class="next-meta">${esc(pick(next.time, l))}<br>${esc(pick(next.venue, l))}</p><p class="next-cast">${esc(pick(next.cast, l))}</p>
 <div class="actions"><button class="btn" type="button" data-open-card="concerts:${nextIdx}">${esc(u.details)}</button>${btn('mailto:' + SITE.mail, u.inquire, 'ghost')}${btn('tel:' + SITE.telHref, u.call + ' ' + SITE.tel, 'ghost')}</div></div></div>` : '';
 
-  const bioParas = BIO[l].map((p, i) => `<p${i === 0 ? ' class="lead"' : ''}>${esc(p)}</p>`).join('');
-  const bio = `<div class="bio"><figure class="bio-fig reveal">${img(prefix + PORTRAIT, 'Tomoko Shibata', 214, 320)}<figcaption>${esc(u.bioLabel)}</figcaption></figure>
-<div class="bio-text reveal"><blockquote class="pull">${esc(BIO.quote[l])}</blockquote><div class="cols">${bioParas}</div><p class="bio-role">${esc(BIO.roles[l])}</p><button type="button" class="bio-more" aria-expanded="false" data-more="${l === 'ja' ? '続きを読む' : 'Read more'}" data-less="${l === 'ja' ? '閉じる' : 'Show less'}">${l === 'ja' ? '続きを読む' : 'Read more'}</button></div></div>`;
+  const bioParas = (sub ? BIO[l] : BIO[l].slice(0, 1)).map((p, i) => `<p${i === 0 ? ' class="lead"' : ''}>${esc(p)}</p>`).join('');
+  const bio = `<div class="bio${sub ? '' : ' short'}"><figure class="bio-fig reveal">${img(prefix + PORTRAIT, 'Tomoko Shibata', 214, 320)}<figcaption>${esc(u.bioLabel)}</figcaption></figure>
+<div class="bio-text reveal"><blockquote class="pull">${esc(BIO.quote[l])}</blockquote><div class="cols">${bioParas}</div><p class="bio-role">${esc(BIO.roles[l])}</p>${sub ? `<div class="actions bio-back">${btn(home || './', l === 'ja' ? '← トップへ戻る' : '← Back to top', 'ghost')}</div>` : `<div class="actions bio-go">${btn('profile/', l === 'ja' ? '続きを読む →' : 'Read more →', 'ghost')}</div>`}</div></div>`;
 
   const contacts = CONTACTS.map(c => `<li class="panel reveal"><h3>${esc(pick(c.name, l))}</h3>${c.lines[l].map(t => `<p>${esc(t)}</p>`).join('')}<p><span class="lbl">${u.tel}</span> <a href="tel:${c.telHref}">${esc(c.tel)}</a></p><p><span class="lbl">${u.mail}</span> <a href="mailto:${c.mail}">${esc(c.mail)}</a></p>${c.url ? `<p><a href="${c.url}" target="_blank" rel="noopener">${esc(c.url.replace(/^https?:\/\//, ''))}</a></p>` : ''}</li>`).join('');
 
   const html = `<!doctype html>
 <html lang="${u.htmlLang}" data-lang="${l}">
 <head>
-${head(l, u, prefix)}
+${head(l, UI[l], prefix, sub)}
 </head>
 <body>
 <div class="curtain" aria-hidden="true"><i></i><i></i><div class="valance"></div><div class="ct-title"><small>${esc(u.role)}</small><span>${esc(l === 'ja' ? '柴田智子' : 'Tomoko Shibata')}</span><em>${l === 'ja' ? 'Tomoko Shibata' : '柴田智子'}</em></div><b class="cn" style="--x:22%;--d:.4s">♪</b><b class="cn" style="--x:36%;--d:1s">♫</b><b class="cn" style="--x:50%;--d:.2s">♩</b><b class="cn" style="--x:64%;--d:.8s">♪</b><b class="cn" style="--x:78%;--d:1.3s">♫</b><span class="ct-skip">${l === 'ja' ? 'タップでスキップ' : 'Tap to skip'}</span></div>
 <a class="skip" href="#main">${l === 'ja' ? '本文へ' : 'Skip to content'}</a>
 <header class="site-header" id="siteHeader"><div class="hbar">
-<a class="brand" href="#top" aria-label="${esc(u.brand)}"><span class="mark" aria-hidden="true">TS</span><span class="bn"><b>${esc(u.brand)}</b><i>${esc(u.brandSub)}</i></span></a>
+<a class="brand" href="${home}#top" aria-label="${esc(u.brand)}"><span class="mark" aria-hidden="true">TS</span><span class="bn"><b>${esc(u.brand)}</b><i>${esc(u.brandSub)}</i></span></a>
 <nav class="gnav" aria-label="${l === 'ja' ? 'メインメニュー' : 'Main menu'}"><ul>${nav}</ul></nav>
-<a class="hcta" href="#contact" data-nav="contact">${esc(u.contactNav)}</a>
+<a class="hcta" href="${home}#contact" data-nav="contact">${esc(u.contactNav)}</a>
 <a class="lang" href="${u.otherHref}" hreflang="${l === 'ja' ? 'en' : 'ja'}" lang="${l === 'ja' ? 'en' : 'ja'}" data-lang-switch><span class="cur">${u.thisCode}</span><span class="sep">/</span><span>${u.otherCode}</span></a>
 </div></header>
 <main id="main">
@@ -209,12 +212,16 @@ ${sec('contact', u.secContact, l, `<p class="lead-in reveal">${esc(u.contactLead
 <script>window.__T=${JSON.stringify({ close: u.close, play: u.play })};</script>
 <script src="${prefix}assets/app.js?v=${ver('app.js')}" defer></script>
 </body></html>`;
-  return html;
+  if (!sub) return html;
+  return html.replace(/<div class="curtain"[^\n]*\n/, '').replace(/<main id="main">[\s\S]*<\/main>/, `<main id="main" class="sub-main"><span id="top"></span>${sec('biography', u.secBio, l, bio, 'alt')}</main>`);
 }
 
+fs.mkdirSync(path.join(OUT, 'profile'), { recursive: true }); fs.mkdirSync(path.join(OUT, 'en', 'profile'), { recursive: true });
+fs.writeFileSync(path.join(OUT, 'profile', 'index.html'), page('ja', true));
+fs.writeFileSync(path.join(OUT, 'en', 'profile', 'index.html'), page('en', true));
 fs.writeFileSync(path.join(OUT, 'index.html'), page('ja'));
 fs.writeFileSync(path.join(OUT, 'en', 'index.html'), page('en'));
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE.repoBase}sitemap.xml\n`);
 const lm = new Date().toISOString().slice(0, 10);
-fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[['', 'ja'], ['en/', 'en']].map(([p]) => `<url><loc>${SITE.repoBase}${p}</loc><lastmod>${lm}</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${SITE.repoBase}"/><xhtml:link rel="alternate" hreflang="en" href="${SITE.repoBase}en/"/></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[['', ''], ['en/', ''], ['profile/', 'profile/'], ['en/profile/', 'profile/']].map(([p, q]) => `<url><loc>${SITE.repoBase}${p}</loc><lastmod>${lm}</lastmod><xhtml:link rel="alternate" hreflang="ja" href="${SITE.repoBase}${q}"/><xhtml:link rel="alternate" hreflang="en" href="${SITE.repoBase}en/${q}"/></url>`).join('\n')}\n</urlset>\n`);
 console.log('built', Object.keys(ASSETS).length, 'assets referenced; noindex =', NOINDEX);
